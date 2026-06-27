@@ -18,12 +18,27 @@ export interface SkillRating {
 export interface QuestionRecord {
   wrongCount: number
   rightCount: number
-  lastSeen: string // ISO
+  lastSeen: string
   lastResult: 'correct' | 'incorrect'
 }
 
 export interface QuestionHistory {
   [key: string]: QuestionRecord // `${section}-${questionNumber}`
+}
+
+export interface DailyStreak {
+  lastAccrualDate: string | null // YYYY-MM-DD — last date we added to the pending count
+  pendingCount: number           // lessons currently owed
+  lastCompleted: string | null   // YYYY-MM-DD — last date pendingCount reached 0
+  totalCompleted: number         // lifetime daily lessons done
+}
+
+export interface VocabEntry {
+  word: string
+  addedDate: string     // ISO
+  lastReviewed: string | null
+  knownCount: number
+  unknownCount: number
 }
 
 export interface ProgressData {
@@ -45,31 +60,31 @@ export interface ProgressData {
   }[]
   questionHistory: QuestionHistory
   autoRating: { reading: 1 | 2 | 3 | 4 | null; listening: 1 | 2 | 3 | 4 | null }
+  dailyStreak: DailyStreak
+  vocabWeaknesses: VocabEntry[]
 }
 
 const defaultExam = (): MockExamScores => ({
-  reading: null,
-  listening: null,
-  email: null,
-  essay: null,
-  conversation: null,
-  culture: null,
+  reading: null, listening: null, email: null,
+  essay: null, conversation: null, culture: null,
 })
 
 const defaultProgress = (): ProgressData => ({
   mockExams: [defaultExam(), defaultExam(), defaultExam()],
   skillRatings: {
-    grammar: {},
-    reading: {},
-    listening: {},
-    email: {},
-    essay: {},
-    conversation: {},
-    culture: {},
+    grammar: {}, reading: {}, listening: {},
+    email: {}, essay: {}, conversation: {}, culture: {},
   },
   mcqHistory: [],
   questionHistory: {},
   autoRating: { reading: null, listening: null },
+  dailyStreak: {
+    lastAccrualDate: null,
+    pendingCount: 0,
+    lastCompleted: null,
+    totalCompleted: 0,
+  },
+  vocabWeaknesses: [],
 })
 
 export function loadProgress(): ProgressData {
@@ -108,10 +123,7 @@ export function addMCQResult(
 ): ProgressData {
   return {
     ...data,
-    mcqHistory: [
-      ...data.mcqHistory,
-      { section, score, total, date: new Date().toISOString() },
-    ],
+    mcqHistory: [...data.mcqHistory, { section, score, total, date: new Date().toISOString() }],
   }
 }
 
@@ -137,14 +149,11 @@ export function recordQuestionResult(
   }
 }
 
-// Higher score = higher priority in adaptive queue
 function adaptiveScore(record: QuestionRecord | undefined): number {
-  if (!record) return 500 // never seen — medium priority
+  if (!record) return 500
   const daysSince = (Date.now() - new Date(record.lastSeen).getTime()) / 86_400_000
-  if (record.lastResult === 'incorrect') {
-    return 1000 + record.wrongCount * 100 + daysSince
-  }
-  return daysSince // correct: older = more urgent to revisit
+  if (record.lastResult === 'incorrect') return 1000 + record.wrongCount * 100 + daysSince
+  return daysSince
 }
 
 export function sortAdaptive(
@@ -159,7 +168,6 @@ export function sortAdaptive(
   )
 }
 
-// Questions wrong at least once that haven't been seen in 3+ days
 export function getDueCount(section: '1A' | '1B', history: QuestionHistory): number {
   const threeDaysAgo = Date.now() - 3 * 86_400_000
   return Object.entries(history).filter(([key, rec]) => {
@@ -168,7 +176,6 @@ export function getDueCount(section: '1A' | '1B', history: QuestionHistory): num
   }).length
 }
 
-// Lifetime accuracy for a section across all question history
 export function getDomainAccuracy(
   section: '1A' | '1B',
   history: QuestionHistory,
@@ -187,4 +194,107 @@ export function accuracyToRating(accuracy: number): 1 | 2 | 3 | 4 {
   if (accuracy >= 0.70) return 3
   if (accuracy >= 0.50) return 2
   return 1
+}
+
+// ─── Daily streak ─────────────────────────────────────────────────────────────
+
+function toDateStr(d: Date): string {
+  return d.toISOString().slice(0, 10) // YYYY-MM-DD
+}
+
+function daysBetween(a: string, b: string): number {
+  return Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86_400_000)
+}
+
+// Call on every app load to accrue any missed days
+export function syncDailyStreak(data: ProgressData): ProgressData {
+  const today = toDateStr(new Date())
+  const { dailyStreak } = data
+
+  if (dailyStreak.lastAccrualDate === today) return data // already synced today
+
+  const daysDiff = dailyStreak.lastAccrualDate
+    ? daysBetween(dailyStreak.lastAccrualDate, today)
+    : 1 // first-ever open: owe today's lesson
+
+  const newPending = Math.min(7, dailyStreak.pendingCount + Math.max(0, daysDiff))
+
+  return {
+    ...data,
+    dailyStreak: { ...dailyStreak, pendingCount: newPending, lastAccrualDate: today },
+  }
+}
+
+// Call after completing one daily lesson session
+export function completeDailyLesson(data: ProgressData): ProgressData {
+  const today = toDateStr(new Date())
+  const newPending = Math.max(0, data.dailyStreak.pendingCount - 1)
+  return {
+    ...data,
+    dailyStreak: {
+      ...data.dailyStreak,
+      pendingCount: newPending,
+      lastCompleted: today,
+      totalCompleted: data.dailyStreak.totalCompleted + 1,
+    },
+  }
+}
+
+// ─── Vocabulary weakness ──────────────────────────────────────────────────────
+
+export function addVocabWord(data: ProgressData, word: string): ProgressData {
+  const trimmed = word.trim().toLowerCase()
+  if (!trimmed || data.vocabWeaknesses.some((v) => v.word === trimmed)) return data
+  return {
+    ...data,
+    vocabWeaknesses: [
+      ...data.vocabWeaknesses,
+      { word: trimmed, addedDate: new Date().toISOString(), lastReviewed: null, knownCount: 0, unknownCount: 0 },
+    ],
+  }
+}
+
+export function removeVocabWord(data: ProgressData, word: string): ProgressData {
+  return { ...data, vocabWeaknesses: data.vocabWeaknesses.filter((v) => v.word !== word) }
+}
+
+export function markVocabResult(data: ProgressData, word: string, known: boolean): ProgressData {
+  return {
+    ...data,
+    vocabWeaknesses: data.vocabWeaknesses.map((v) =>
+      v.word === word
+        ? {
+            ...v,
+            lastReviewed: new Date().toISOString(),
+            knownCount: known ? v.knownCount + 1 : v.knownCount,
+            unknownCount: known ? v.unknownCount : v.unknownCount + 1,
+          }
+        : v,
+    ),
+  }
+}
+
+// ─── Daily lesson question selection ─────────────────────────────────────────
+
+export interface DailyMCQItem {
+  question: MCQQuestion
+  section: '1A' | '1B'
+}
+
+// Returns up to `count` questions, interleaving reading + listening, adaptive order
+export function getDailyMCQItems(
+  readingQs: MCQQuestion[],
+  listeningQs: MCQQuestion[],
+  history: QuestionHistory,
+  count = 5,
+): DailyMCQItem[] {
+  const reading = sortAdaptive(readingQs, '1A', history).map((q) => ({ question: q, section: '1A' as const }))
+  const listening = sortAdaptive(listeningQs, '1B', history).map((q) => ({ question: q, section: '1B' as const }))
+  const combined: DailyMCQItem[] = []
+  let ri = 0, li = 0
+  while (combined.length < count && (ri < reading.length || li < listening.length)) {
+    if (ri < reading.length) combined.push(reading[ri++])
+    if (combined.length < count && li < listening.length) combined.push(listening[li++])
+  }
+  return combined
 }

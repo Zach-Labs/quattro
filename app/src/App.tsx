@@ -8,18 +8,24 @@ import {
   recordQuestionResult,
   getDomainAccuracy,
   accuracyToRating,
+  syncDailyStreak,
+  completeDailyLesson,
+  getDailyMCQItems,
+  markVocabResult,
 } from './data/progress'
 import { LessonIndex } from './components/LessonIndex'
 import { LessonReader } from './components/LessonReader'
 import { MCQPractice } from './components/MCQPractice'
 import { Dashboard } from './components/Dashboard'
 import { ExamSimulation } from './components/ExamSimulation'
+import { DailyLesson } from './components/DailyLesson'
 
 const EXAM_DATE = new Date('2027-05-11T08:00:00')
 const TARGET_SCORE = 4
 
 type View =
   | { kind: 'home' }
+  | { kind: 'daily-lesson' }
   | { kind: 'lesson-index' }
   | { kind: 'lesson'; number: number }
   | { kind: 'mcq-reading' }
@@ -40,74 +46,58 @@ function useCountdown(target: Date) {
   return { days, hours, minutes }
 }
 
-const practiceModules = [
-  {
-    id: 'dashboard',
-    title: 'Progress Dashboard',
-    subtitle: 'Mock exam scores · skill ratings · AP estimate',
-    status: 'ready',
-    view: { kind: 'dashboard' } as View,
-  },
-  {
-    id: 'lessons',
-    title: 'Lesson Library',
-    subtitle: `${lessons.length} lessons · Foundation through AP Exam Prep`,
-    status: 'ready',
-    view: { kind: 'lesson-index' } as View,
-  },
-  {
-    id: 'reading',
-    title: 'Interpretive Reading',
-    subtitle: `${readingSet.questions.length} questions · 40 min`,
-    status: 'ready',
-    view: { kind: 'mcq-reading' } as View,
-  },
-  {
-    id: 'listening',
-    title: 'Interpretive Listening',
-    subtitle: `${listeningSet.questions.length} questions · 55 min`,
-    status: 'ready',
-    view: { kind: 'mcq-listening' } as View,
-  },
-  {
-    id: 'email',
-    title: 'Email Reply',
-    subtitle: 'Interpersonal Writing · 15 min',
-    status: 'coming soon',
-    view: null,
-  },
-  {
-    id: 'essay',
-    title: 'Argumentative Essay',
-    subtitle: 'Presentational Writing · 55 min · 3 sources',
-    status: 'coming soon',
-    view: null,
-  },
-  {
-    id: 'conversation',
-    title: 'Simulated Conversation',
-    subtitle: 'Interpersonal Speaking · 5 turns · 20 sec each',
-    status: 'coming soon',
-    view: null,
-  },
-  {
-    id: 'culture',
-    title: 'Cultural Comparison',
-    subtitle: 'Presentational Speaking · 2 min',
-    status: 'coming soon',
-    view: null,
-  },
-  {
-    id: 'exam',
-    title: 'Full Exam Simulation',
-    subtitle: 'All sections · ~3 hours · Scored /85',
-    status: 'ready',
-    view: { kind: 'exam' } as View,
-  },
-]
+const GATED_IDS = new Set(['dashboard', 'reading', 'listening', 'exam', 'lessons'])
 
-function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
+interface HomeProps {
+  onNavigate: (v: View) => void
+  pendingCount: number
+}
+
+function Home({ onNavigate, pendingCount }: HomeProps) {
   const { days, hours, minutes } = useCountdown(EXAM_DATE)
+  const isLocked = pendingCount > 0
+
+  const practiceModules = [
+    {
+      id: 'dashboard',
+      title: 'Progress Dashboard',
+      subtitle: 'Mock exam scores · skill ratings · AP estimate',
+      status: 'ready',
+      view: { kind: 'dashboard' } as View,
+    },
+    {
+      id: 'lessons',
+      title: 'Lesson Library',
+      subtitle: `${lessons.length} lessons · Foundation through AP Exam Prep`,
+      status: 'ready',
+      view: { kind: 'lesson-index' } as View,
+    },
+    {
+      id: 'reading',
+      title: 'Interpretive Reading',
+      subtitle: `${readingSet.questions.length} questions · 40 min`,
+      status: 'ready',
+      view: { kind: 'mcq-reading' } as View,
+    },
+    {
+      id: 'listening',
+      title: 'Interpretive Listening',
+      subtitle: `${listeningSet.questions.length} questions · 55 min`,
+      status: 'ready',
+      view: { kind: 'mcq-listening' } as View,
+    },
+    { id: 'email', title: 'Email Reply', subtitle: 'Interpersonal Writing · 15 min', status: 'coming soon', view: null },
+    { id: 'essay', title: 'Argumentative Essay', subtitle: 'Presentational Writing · 55 min · 3 sources', status: 'coming soon', view: null },
+    { id: 'conversation', title: 'Simulated Conversation', subtitle: 'Interpersonal Speaking · 5 turns · 20 sec each', status: 'coming soon', view: null },
+    { id: 'culture', title: 'Cultural Comparison', subtitle: 'Presentational Speaking · 2 min', status: 'coming soon', view: null },
+    {
+      id: 'exam',
+      title: 'Full Exam Simulation',
+      subtitle: 'All sections · ~3 hours · Scored /85',
+      status: 'ready',
+      view: { kind: 'exam' } as View,
+    },
+  ]
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-brand-900/30 text-zinc-100">
@@ -127,9 +117,7 @@ function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
         </header>
 
         <section className="mb-16 rounded-2xl border border-zinc-800 bg-zinc-900/40 backdrop-blur p-8">
-          <p className="text-zinc-500 text-sm uppercase tracking-widest mb-3">
-            Time until exam
-          </p>
+          <p className="text-zinc-500 text-sm uppercase tracking-widest mb-3">Time until exam</p>
           <div className="flex items-baseline gap-6">
             <div>
               <div className="text-7xl font-bold tabular-nums text-zinc-50">{days}</div>
@@ -147,39 +135,81 @@ function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-sm uppercase tracking-widest text-zinc-500 mb-6">
-            Practice modules
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {practiceModules.map((m) => (
-              <button
-                key={m.id}
-                onClick={() => m.view && onNavigate(m.view)}
-                disabled={!m.view}
-                className={`group rounded-xl border p-5 text-left transition ${
-                  m.view
-                    ? 'border-zinc-700 bg-zinc-900/40 hover:border-brand-400/50 hover:bg-zinc-900/70 cursor-pointer'
-                    : 'border-zinc-800 bg-zinc-900/20 cursor-not-allowed opacity-60'
-                }`}
-              >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className={`font-semibold ${m.view ? 'text-zinc-100' : 'text-zinc-400'}`}>
-                      {m.title}
-                    </h3>
-                    <p className="text-sm text-zinc-500 mt-1">{m.subtitle}</p>
+        {/* Daily warm-up gate */}
+        {isLocked ? (
+          <section className="mb-8">
+            <button
+              onClick={() => onNavigate({ kind: 'daily-lesson' })}
+              className="w-full rounded-2xl border-2 border-brand-500/60 bg-brand-950/30 p-6 text-left hover:border-brand-400 hover:bg-brand-950/50 transition"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-brand-300 font-bold text-lg">Daily Warm-up</span>
+                    <span className="text-xs bg-brand-900/60 text-brand-300 px-2 py-0.5 rounded-full">
+                      {pendingCount} session{pendingCount > 1 ? 's' : ''} owed
+                    </span>
                   </div>
-                  <span
-                    className={`text-xs uppercase tracking-wider ${
-                      m.status === 'ready' ? 'text-brand-400' : 'text-zinc-600'
-                    }`}
-                  >
-                    {m.status}
-                  </span>
+                  <p className="text-sm text-zinc-400">
+                    5 adaptive questions · complete to unlock all modules
+                  </p>
                 </div>
-              </button>
-            ))}
+                <span className="text-2xl text-brand-300">→</span>
+              </div>
+            </button>
+          </section>
+        ) : (
+          <section className="mb-8">
+            <div className="rounded-2xl border border-green-800/30 bg-green-950/10 px-6 py-4 flex items-center gap-3">
+              <span className="text-green-400 text-lg">✓</span>
+              <p className="text-sm text-green-300">Today's warm-up done — all modules unlocked</p>
+            </div>
+          </section>
+        )}
+
+        <section>
+          <h2 className="text-sm uppercase tracking-widest text-zinc-500 mb-6">Practice modules</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {practiceModules.map((m) => {
+              const gated = isLocked && m.view && GATED_IDS.has(m.id)
+              const clickable = m.view && !gated
+
+              return (
+                <button
+                  key={m.id}
+                  onClick={() => {
+                    if (gated) {
+                      onNavigate({ kind: 'daily-lesson' })
+                    } else if (m.view) {
+                      onNavigate(m.view)
+                    }
+                  }}
+                  disabled={!m.view && !gated}
+                  className={`group rounded-xl border p-5 text-left transition ${
+                    clickable
+                      ? 'border-zinc-700 bg-zinc-900/40 hover:border-brand-400/50 hover:bg-zinc-900/70 cursor-pointer'
+                      : gated
+                      ? 'border-zinc-800 bg-zinc-900/20 cursor-pointer opacity-50'
+                      : 'border-zinc-800 bg-zinc-900/20 cursor-not-allowed opacity-40'
+                  }`}
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h3 className={`font-semibold ${clickable ? 'text-zinc-100' : 'text-zinc-500'}`}>
+                        {m.title}
+                      </h3>
+                      <p className="text-sm text-zinc-500 mt-1">{m.subtitle}</p>
+                    </div>
+                    <span className={`text-xs uppercase tracking-wider ${
+                      gated ? 'text-zinc-600' :
+                      m.status === 'ready' ? 'text-brand-400' : 'text-zinc-600'
+                    }`}>
+                      {gated ? 'locked' : m.status}
+                    </span>
+                  </div>
+                </button>
+              )
+            })}
           </div>
         </section>
 
@@ -193,6 +223,65 @@ function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
 
 export default function App() {
   const [view, setView] = useState<View>({ kind: 'home' })
+  const [pendingCount, setPendingCount] = useState(0)
+
+  // Sync daily streak on mount
+  useEffect(() => {
+    const raw = loadProgress()
+    const synced = syncDailyStreak(raw)
+    if (synced !== raw) saveProgress(synced)
+    setPendingCount(synced.dailyStreak.pendingCount)
+  }, [])
+
+  if (view.kind === 'daily-lesson') {
+    const progress = loadProgress()
+    const mcqItems = getDailyMCQItems(
+      readingSet.questions,
+      listeningSet.questions,
+      progress.questionHistory,
+      5,
+    )
+    // Prioritize vocab with most missed first (cap at 2 slots)
+    const vocabItems = [...progress.vocabWeaknesses]
+      .sort((a, b) => b.unknownCount - a.unknownCount)
+      .slice(0, 2)
+
+    return (
+      <DailyLesson
+        mcqItems={mcqItems}
+        vocabItems={vocabItems}
+        pendingCount={progress.dailyStreak.pendingCount}
+        totalCompleted={progress.dailyStreak.totalCompleted}
+        onComplete={(mcqResults, vocabResults) => {
+          let updated = loadProgress()
+          // Record per-question results
+          mcqResults.forEach(({ section, questionNumber, correct }) => {
+            updated = recordQuestionResult(updated, section, questionNumber, correct)
+          })
+          // Update auto ratings
+          const readingAcc = getDomainAccuracy('1A', updated.questionHistory)
+          const listeningAcc = getDomainAccuracy('1B', updated.questionHistory)
+          updated = {
+            ...updated,
+            autoRating: {
+              reading: readingAcc !== null ? accuracyToRating(readingAcc) : updated.autoRating.reading,
+              listening: listeningAcc !== null ? accuracyToRating(listeningAcc) : updated.autoRating.listening,
+            },
+          }
+          // Record vocab results
+          vocabResults.forEach(({ word, known }) => {
+            updated = markVocabResult(updated, word, known)
+          })
+          // Decrement pending
+          updated = completeDailyLesson(updated)
+          saveProgress(updated)
+          const newPending = updated.dailyStreak.pendingCount
+          setPendingCount(newPending)
+          setView({ kind: newPending > 0 ? 'daily-lesson' : 'home' })
+        }}
+      />
+    )
+  }
 
   if (view.kind === 'dashboard') {
     return <Dashboard onBack={() => setView({ kind: 'home' })} />
@@ -271,5 +360,5 @@ export default function App() {
     )
   }
 
-  return <Home onNavigate={setView} />
+  return <Home onNavigate={setView} pendingCount={pendingCount} />
 }
