@@ -67,7 +67,7 @@ When everything is `[x]`, the loop stops.
 - [x] 052 — stem-changing-verbs-o-to-ue
 - [x] 053 — stem-changing-verbs-e-to-i
 - [x] 054 — irregular-yo-form-verbs-hacer-poner-salir
-- [ ] 055 — saber-vs-conocer
+- [x] 055 — saber-vs-conocer
 - [ ] 056 — direct-object-pronouns
 - [ ] 057 — indirect-object-pronouns
 - [ ] 058 — double-object-pronouns
