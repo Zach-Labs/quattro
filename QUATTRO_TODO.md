@@ -26,7 +26,7 @@ When everything is `[x]`, the loop stops.
 - [x] 014 — ser-vs-estar-identity-vs-state
 - [x] 015 — definite-and-indefinite-articles
 - [x] 016 — gender-of-nouns
-- [ ] 017 — plurals-of-nouns
+- [x] 017 — plurals-of-nouns
 - [ ] 018 — adjective-agreement-gender-and-number
 - [ ] 019 — adjective-placement-before-or-after
 - [ ] 020 — colors
