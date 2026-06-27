@@ -111,7 +111,7 @@ When everything is `[x]`, the loop stops.
 - [x] 096 — emotions-and-feelings-vocabulary
 - [x] 097 — money-banking-shopping-vocabulary
 - [x] 098 — work-and-professions-vocabulary
-- [ ] 099 — sports-and-hobbies-vocabulary
+- [x] 099 — sports-and-hobbies-vocabulary
 - [ ] 100 — review-building-mini-test
 
 ## Tier 3 — Intermediate (A2 → B1) · Lessons 101–150
