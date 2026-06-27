@@ -189,7 +189,7 @@ When everything is `[x]`, the loop stops.
 - [x] 166 — theme-beauty-and-aesthetics-music-and-dance
 - [x] 167 — theme-beauty-and-aesthetics-literature-and-language
 - [x] 168 — theme-beauty-and-aesthetics-essay-prompts
-- [ ] 169 — theme-global-challenges-economic-issues
+- [x] 169 — theme-global-challenges-economic-issues
 - [ ] 170 — theme-global-challenges-environmental-issues
 - [ ] 171 — theme-global-challenges-human-rights-and-migration
 - [ ] 172 — theme-global-challenges-essay-prompts
