@@ -177,7 +177,7 @@ When everything is `[x]`, the loop stops.
 - [x] 154 — theme-public-identity-essay-prompts
 - [x] 155 — theme-contemporary-life-leisure-and-travel
 - [x] 156 — theme-contemporary-life-education-systems
-- [ ] 157 — theme-contemporary-life-essay-prompts
+- [x] 157 — theme-contemporary-life-essay-prompts
 - [ ] 158 — theme-families-and-communities-family-structures
 - [ ] 159 — theme-families-and-communities-traditions
 - [ ] 160 — theme-families-and-communities-essay-prompts
