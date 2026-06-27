@@ -162,7 +162,7 @@ When everything is `[x]`, the loop stops.
 - [x] 144 — idiomatic-expressions-with-estar
 - [x] 145 — register-formal-vs-informal-writing
 - [x] 146 — register-academic-vs-conversational
-- [ ] 147 — discourse-markers-pues-bueno-o-sea
+- [x] 147 — discourse-markers-pues-bueno-o-sea
 - [ ] 148 — circumlocution-strategies-when-vocab-fails
 - [ ] 149 — common-error-patterns-self-correction-checklist
 - [ ] 150 — review-intermediate-mini-test
