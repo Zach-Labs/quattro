@@ -184,7 +184,7 @@ When everything is `[x]`, the loop stops.
 - [x] 161 — theme-science-and-tech-medicine-and-health
 - [x] 162 — theme-science-and-tech-environment-and-energy
 - [x] 163 — theme-science-and-tech-digital-life
-- [ ] 164 — theme-science-and-tech-essay-prompts
+- [x] 164 — theme-science-and-tech-essay-prompts
 - [ ] 165 — theme-beauty-and-aesthetics-visual-arts
 - [ ] 166 — theme-beauty-and-aesthetics-music-and-dance
 - [ ] 167 — theme-beauty-and-aesthetics-literature-and-language
