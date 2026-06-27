@@ -11,7 +11,7 @@ When everything is `[x]`, the loop stops.
 ## Tier 1 — Foundations (zero → A1) · Lessons 001–050
 
 - [x] 001 — alphabet-and-pronunciation
-- [ ] 002 — vowels-and-syllable-stress
+- [x] 002 — vowels-and-syllable-stress
 - [ ] 003 — accent-marks-and-written-stress
 - [ ] 004 — greetings-and-introductions
 - [ ] 005 — numbers-0-to-30
