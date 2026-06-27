@@ -22,3 +22,9 @@ html, body, #root {
   color: #e5e5e5;
   font-family: var(--font-display);
 }
+
+@keyframes countFlip {
+  0%   { opacity: 0.3; transform: translateY(-6px) scaleY(0.85); filter: blur(3px); }
+  60%  { opacity: 1;   transform: translateY(1px)  scaleY(1.03); filter: blur(0); }
+  100% { opacity: 1;   transform: translateY(0)    scaleY(1);    filter: blur(0); }
+}
