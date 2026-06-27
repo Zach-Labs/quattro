@@ -19,7 +19,7 @@ When everything is `[x]`, the loop stops.
 - [x] 007 — numbers-100-to-1-million
 - [x] 008 — days-months-seasons
 - [x] 009 — telling-time
-- [ ] 010 — dates-and-birthdays
+- [x] 010 — dates-and-birthdays
 - [ ] 011 — subject-pronouns-yo-tu-el-ella
 - [ ] 012 — ser-present-tense-conjugation
 - [ ] 013 — estar-present-tense-conjugation
