@@ -52,7 +52,7 @@ When everything is `[x]`, the loop stops.
 - [x] 040 — restaurant-and-ordering
 - [x] 041 — house-and-rooms-vocabulary
 - [x] 042 — furniture-and-household-items
-- [ ] 043 — daily-routine-vocabulary
+- [x] 043 — daily-routine-vocabulary
 - [ ] 044 — school-and-classroom-vocabulary
 - [ ] 045 — common-verbs-100-most-frequent
 - [ ] 046 — high-frequency-adjectives
