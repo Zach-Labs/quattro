@@ -167,6 +167,27 @@ export function Dashboard({ onBack }: Props) {
   const readingAcc = getDomainAccuracy('1A', data.questionHistory)
   const listeningAcc = getDomainAccuracy('1B', data.questionHistory)
 
+  // Readiness calculation
+  const EXAM_DATE = new Date('2027-05-11T08:00:00')
+  const daysLeft = Math.max(0, Math.ceil((EXAM_DATE.getTime() - Date.now()) / 86_400_000))
+  const sessionCount = data.mcqHistory.length + data.dailyStreak.totalCompleted
+  const overallAcc = (() => {
+    const records = Object.values(data.questionHistory)
+    if (records.length === 0) return null
+    const right = records.reduce((s, r) => s + r.rightCount, 0)
+    const total = records.reduce((s, r) => s + r.rightCount + r.wrongCount, 0)
+    return total > 0 ? right / total : null
+  })()
+  const estimatedAPScore = hasAny ? apScoreEstimate(Math.round(avgTotal)) : null
+  const readinessVerdict = (() => {
+    if (sessionCount === 0) return { label: 'Not started', color: 'text-zinc-500', tip: 'Complete daily warm-ups every day to build a foundation. Even 5 minutes a day compounds rapidly over 317 days.' }
+    if (overallAcc === null) return { label: 'No data yet', color: 'text-zinc-500', tip: 'Keep practicing — accuracy data will appear after a few sessions.' }
+    if (overallAcc >= 0.80 && (estimatedAPScore ?? 0) >= 4) return { label: 'On track for a 4–5', color: 'text-green-400', tip: 'Strong accuracy. Focus on FRQ sections (email, essay, speaking) which are hardest to self-study.' }
+    if (overallAcc >= 0.70) return { label: 'On track for a 3', color: 'text-yellow-400', tip: `Push MCQ accuracy above 80% for a reliable 4. Focus on the question types you miss most.` }
+    if (overallAcc >= 0.55) return { label: 'Below target pace', color: 'text-orange-400', tip: 'Accuracy needs work. Drill daily warm-ups, review explanations carefully, and use the lesson library for weaker grammar areas.' }
+    return { label: 'Needs significant work', color: 'text-red-400', tip: 'Start from Lesson 1 and work through Foundation lessons before attempting practice exams. The lessons build on each other.' }
+  })()
+
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       <div className="sticky top-0 z-10 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur px-6 py-3 flex items-center justify-between">
@@ -194,6 +215,38 @@ export function Dashboard({ onBack }: Props) {
       <div className="mx-auto max-w-3xl px-6 py-10">
         {activeTab === 'scores' && (
           <div className="space-y-8">
+
+            {/* Readiness card — always shown */}
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-sm uppercase tracking-widest text-zinc-500">Exam Readiness</h2>
+                <span className="text-xs text-zinc-600">{daysLeft} days left</span>
+              </div>
+              <div className="flex items-center gap-3 mb-3">
+                <span className={`text-xl font-bold ${readinessVerdict.color}`}>{readinessVerdict.label}</span>
+                {overallAcc !== null && (
+                  <span className="text-xs text-zinc-600">· {Math.round(overallAcc * 100)}% overall accuracy</span>
+                )}
+              </div>
+              <p className="text-sm text-zinc-400 leading-relaxed mb-4">{readinessVerdict.tip}</p>
+              <div className="grid grid-cols-3 gap-3 text-center">
+                <div className="rounded-lg bg-zinc-900 p-3">
+                  <div className="text-xl font-bold text-zinc-200">{data.dailyStreak.totalCompleted}</div>
+                  <div className="text-xs text-zinc-600 mt-0.5">warm-ups done</div>
+                </div>
+                <div className="rounded-lg bg-zinc-900 p-3">
+                  <div className="text-xl font-bold text-zinc-200">{data.mcqHistory.length}</div>
+                  <div className="text-xs text-zinc-600 mt-0.5">practice sessions</div>
+                </div>
+                <div className="rounded-lg bg-zinc-900 p-3">
+                  <div className={`text-xl font-bold ${estimatedAPScore ? 'text-brand-400' : 'text-zinc-600'}`}>
+                    {estimatedAPScore ?? '—'}
+                  </div>
+                  <div className="text-xs text-zinc-600 mt-0.5">estimated AP score</div>
+                </div>
+              </div>
+            </div>
+
             {/* AP readiness banner */}
             {hasAny && (
               <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">

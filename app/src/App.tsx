@@ -10,9 +10,9 @@ import {
   accuracyToRating,
   syncDailyStreak,
   completeDailyLesson,
-  getDailyMCQItems,
   markVocabResult,
 } from './data/progress'
+import { getWarmupQuestions } from './data/warmupQuestions'
 import { LessonIndex } from './components/LessonIndex'
 import { LessonReader } from './components/LessonReader'
 import { MCQPractice } from './components/MCQPractice'
@@ -43,7 +43,8 @@ function useCountdown(target: Date) {
   const days = Math.max(0, Math.floor(ms / 86_400_000))
   const hours = Math.max(0, Math.floor((ms % 86_400_000) / 3_600_000))
   const minutes = Math.max(0, Math.floor((ms % 3_600_000) / 60_000))
-  return { days, hours, minutes }
+  const seconds = Math.max(0, Math.floor((ms % 60_000) / 1_000))
+  return { days, hours, minutes, seconds }
 }
 
 const GATED_IDS = new Set(['dashboard', 'reading', 'listening', 'exam', 'lessons'])
@@ -54,7 +55,7 @@ interface HomeProps {
 }
 
 function Home({ onNavigate, pendingCount }: HomeProps) {
-  const { days, hours, minutes } = useCountdown(EXAM_DATE)
+  const { days, hours, minutes, seconds } = useCountdown(EXAM_DATE)
   const isLocked = pendingCount > 0
 
   const practiceModules = [
@@ -123,9 +124,19 @@ function Home({ onNavigate, pendingCount }: HomeProps) {
               <div className="text-7xl font-bold tabular-nums text-zinc-50">{days}</div>
               <div className="text-zinc-500 text-sm mt-1">days</div>
             </div>
-            <div className="text-3xl tabular-nums text-zinc-400">
-              {String(hours).padStart(2, '0')}<span className="text-zinc-600">h</span>{' '}
-              {String(minutes).padStart(2, '0')}<span className="text-zinc-600">m</span>
+            <div className="flex items-baseline gap-1 text-3xl tabular-nums text-zinc-400">
+              <span>{String(hours).padStart(2, '0')}</span>
+              <span className="text-zinc-600 text-2xl">h</span>
+              <span className="mx-1">{String(minutes).padStart(2, '0')}</span>
+              <span className="text-zinc-600 text-2xl">m</span>
+              <span
+                key={seconds}
+                className="mx-1 inline-block"
+                style={{ animation: 'countFlip 0.35s ease-out' }}
+              >
+                {String(seconds).padStart(2, '0')}
+              </span>
+              <span className="text-zinc-600 text-2xl">s</span>
             </div>
           </div>
           <p className="mt-4 text-zinc-500 text-sm">
@@ -235,44 +246,22 @@ export default function App() {
 
   if (view.kind === 'daily-lesson') {
     const progress = loadProgress()
-    const mcqItems = getDailyMCQItems(
-      readingSet.questions,
-      listeningSet.questions,
-      progress.questionHistory,
-      5,
-    )
-    // Prioritize vocab with most missed first (cap at 2 slots)
+    const questions = getWarmupQuestions(progress.dailyStreak.totalCompleted, 5)
     const vocabItems = [...progress.vocabWeaknesses]
       .sort((a, b) => b.unknownCount - a.unknownCount)
       .slice(0, 2)
 
     return (
       <DailyLesson
-        mcqItems={mcqItems}
+        questions={questions}
         vocabItems={vocabItems}
         pendingCount={progress.dailyStreak.pendingCount}
         totalCompleted={progress.dailyStreak.totalCompleted}
-        onComplete={(mcqResults, vocabResults) => {
+        onComplete={(vocabResults) => {
           let updated = loadProgress()
-          // Record per-question results
-          mcqResults.forEach(({ section, questionNumber, correct }) => {
-            updated = recordQuestionResult(updated, section, questionNumber, correct)
-          })
-          // Update auto ratings
-          const readingAcc = getDomainAccuracy('1A', updated.questionHistory)
-          const listeningAcc = getDomainAccuracy('1B', updated.questionHistory)
-          updated = {
-            ...updated,
-            autoRating: {
-              reading: readingAcc !== null ? accuracyToRating(readingAcc) : updated.autoRating.reading,
-              listening: listeningAcc !== null ? accuracyToRating(listeningAcc) : updated.autoRating.listening,
-            },
-          }
-          // Record vocab results
           vocabResults.forEach(({ word, known }) => {
             updated = markVocabResult(updated, word, known)
           })
-          // Decrement pending
           updated = completeDailyLesson(updated)
           saveProgress(updated)
           const newPending = updated.dailyStreak.pendingCount
