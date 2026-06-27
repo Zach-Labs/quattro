@@ -35,7 +35,7 @@ When everything is `[x]`, the loop stops.
 - [x] 023 — describing-people-personality
 - [x] 024 — regular-ar-verbs-present-tense
 - [x] 025 — regular-er-verbs-present-tense
-- [ ] 026 — regular-ir-verbs-present-tense
+- [x] 026 — regular-ir-verbs-present-tense
 - [ ] 027 — common-irregular-verbs-tener-venir-decir
 - [ ] 028 — ir-and-ir-a-infinitive
 - [ ] 029 — hacer-and-weather-expressions
