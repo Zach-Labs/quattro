@@ -281,5 +281,5 @@ When everything is `[x]`, the loop stops.
 - [x] 246 — full-mock-exam-2-with-grading
 - [x] 247 — full-mock-exam-3-with-grading
 - [x] 248 — exam-day-strategy-and-time-management
-- [ ] 249 — common-mistakes-final-checklist
+- [x] 249 — common-mistakes-final-checklist
 - [ ] 250 — capstone-self-assessment-and-next-steps
