@@ -133,7 +133,7 @@ When everything is `[x]`, the loop stops.
 - [x] 115 — si-clauses-real-conditions
 - [x] 116 — si-clauses-contrary-to-fact-present
 - [x] 117 — si-clauses-contrary-to-fact-past
-- [ ] 118 — present-perfect-he-hablado
+- [x] 118 — present-perfect-he-hablado
 - [ ] 119 — past-perfect-habia-hablado
 - [ ] 120 — future-perfect-habre-hablado
 - [ ] 121 — conditional-perfect-habria-hablado
