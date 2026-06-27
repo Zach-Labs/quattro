@@ -28,7 +28,7 @@ When everything is `[x]`, the loop stops.
 - [x] 016 — gender-of-nouns
 - [x] 017 — plurals-of-nouns
 - [x] 018 — adjective-agreement-gender-and-number
-- [ ] 019 — adjective-placement-before-or-after
+- [x] 019 — adjective-placement-before-or-after
 - [ ] 020 — colors
 - [ ] 021 — family-vocabulary
 - [ ] 022 — describing-people-physical
