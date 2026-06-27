@@ -153,7 +153,7 @@ When everything is `[x]`, the loop stops.
 - [x] 135 — connectors-for-essays-conclusive
 - [x] 136 — reported-speech-statements
 - [x] 137 — reported-speech-questions-and-commands
-- [ ] 138 — verbs-of-becoming-ponerse-volverse-hacerse-llegar-a-ser
+- [x] 138 — verbs-of-becoming-ponerse-volverse-hacerse-llegar-a-ser
 - [ ] 139 — verbs-that-require-prepositions
 - [ ] 140 — false-cognates-top-50
 - [ ] 141 — idiomatic-expressions-with-tener
