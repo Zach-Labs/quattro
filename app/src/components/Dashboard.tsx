@@ -6,6 +6,8 @@ import {
   apScoreEstimate,
   getDueCount,
   getDomainAccuracy,
+  addVocabWord,
+  removeVocabWord,
   type ProgressData,
   type MockExamScores,
 } from '../data/progress'
@@ -110,7 +112,8 @@ interface Props {
 
 export function Dashboard({ onBack }: Props) {
   const [data, setData] = useState<ProgressData>(() => loadProgress())
-  const [activeTab, setActiveTab] = useState<'scores' | 'skills' | 'history'>('scores')
+  const [activeTab, setActiveTab] = useState<'scores' | 'skills' | 'history' | 'vocab'>('scores')
+  const [vocabInput, setVocabInput] = useState('')
 
   function updateExamField(examIdx: number, field: keyof MockExamScores, raw: string) {
     const max = EXAM_MAXES[field]
@@ -121,6 +124,21 @@ export function Dashboard({ onBack }: Props) {
         i === examIdx ? { ...e, [field]: isNaN(val as number) ? null : val } : e,
       ) as ProgressData['mockExams'],
     }
+    setData(updated)
+    saveProgress(updated)
+  }
+
+  function handleAddVocab(e: React.FormEvent) {
+    e.preventDefault()
+    if (!vocabInput.trim()) return
+    const updated = addVocabWord(data, vocabInput)
+    setData(updated)
+    saveProgress(updated)
+    setVocabInput('')
+  }
+
+  function handleRemoveVocab(word: string) {
+    const updated = removeVocabWord(data, word)
     setData(updated)
     saveProgress(updated)
   }
@@ -157,7 +175,7 @@ export function Dashboard({ onBack }: Props) {
         </button>
         <span className="text-sm font-semibold text-zinc-200">Progress Dashboard</span>
         <div className="flex gap-1">
-          {(['scores', 'skills', 'history'] as const).map((tab) => (
+          {(['scores', 'skills', 'vocab', 'history'] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
@@ -364,6 +382,71 @@ export function Dashboard({ onBack }: Props) {
                     </div>
                   )
                 })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'vocab' && (
+          <div className="space-y-6">
+            <div>
+              <p className="text-sm text-zinc-500 mb-4">
+                Add Spanish words you keep forgetting. They'll appear as flashcards in your daily warm-up, prioritized by how often you miss them.
+              </p>
+              <form onSubmit={handleAddVocab} className="flex gap-2">
+                <input
+                  type="text"
+                  value={vocabInput}
+                  onChange={(e) => setVocabInput(e.target.value)}
+                  placeholder="e.g. también, aunque, sin embargo…"
+                  className="flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2 text-sm text-zinc-200 placeholder:text-zinc-700 focus:outline-none focus:border-brand-500/50 transition"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition"
+                >
+                  Add
+                </button>
+              </form>
+            </div>
+
+            {data.vocabWeaknesses.length === 0 ? (
+              <p className="text-zinc-600 text-sm">No vocab words tracked yet. Add words above to start drilling them.</p>
+            ) : (
+              <div className="space-y-2">
+                {[...data.vocabWeaknesses]
+                  .sort((a, b) => b.unknownCount - a.unknownCount)
+                  .map((v) => {
+                    const total = v.knownCount + v.unknownCount
+                    const pct = total > 0 ? Math.round((v.knownCount / total) * 100) : null
+                    return (
+                      <div
+                        key={v.word}
+                        className="rounded-xl border border-zinc-800 bg-zinc-900/40 px-5 py-3 flex items-center justify-between gap-4"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="text-zinc-100 font-medium">{v.word}</span>
+                          {v.unknownCount > 0 && (
+                            <span className="text-xs text-red-400/80">✗ {v.unknownCount}×</span>
+                          )}
+                          {v.knownCount > 0 && (
+                            <span className="text-xs text-green-400/80">✓ {v.knownCount}×</span>
+                          )}
+                          {pct !== null && (
+                            <span className={`text-xs ${pct >= 70 ? 'text-green-400' : 'text-amber-400'}`}>
+                              {pct}%
+                            </span>
+                          )}
+                        </div>
+                        <button
+                          onClick={() => handleRemoveVocab(v.word)}
+                          className="text-xs text-zinc-700 hover:text-red-400 transition"
+                        >
+                          remove
+                        </button>
+                      </div>
+                    )
+                  })}
               </div>
             )}
           </div>
