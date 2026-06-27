@@ -41,7 +41,7 @@ When everything is `[x]`, the loop stops.
 - [x] 029 — hacer-and-weather-expressions
 - [x] 030 — question-words-que-quien-cuando-donde
 - [x] 031 — yes-no-questions-and-tag-questions
-- [ ] 032 — negation-no-nunca-nadie-nada
+- [x] 032 — negation-no-nunca-nadie-nada
 - [ ] 033 — common-prepositions-en-de-a-con-sin
 - [ ] 034 — possessive-adjectives-mi-tu-su
 - [ ] 035 — demonstratives-este-ese-aquel
