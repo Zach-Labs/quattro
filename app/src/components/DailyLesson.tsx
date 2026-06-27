@@ -29,11 +29,12 @@ interface Props {
   pendingCount: number
   totalCompleted: number
   onComplete: (vocabResults: { word: string; known: boolean }[]) => void
+  onExit: () => void
 }
 
 type Phase = 'intro' | 'question' | 'vocab' | 'summary'
 
-export function DailyLesson({ questions, vocabItems, pendingCount, totalCompleted, onComplete }: Props) {
+export function DailyLesson({ questions, vocabItems, pendingCount, totalCompleted, onComplete, onExit }: Props) {
   // Shuffle all questions once on mount so answer positions are randomized
   const shuffled = useMemo(() => questions.map(shuffleQuestion), [questions])
 
@@ -57,7 +58,11 @@ export function DailyLesson({ questions, vocabItems, pendingCount, totalComplete
   // ── Intro ────────────────────────────────────────────────────────────────
   if (phase === 'intro') {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-6">
+      <div className="min-h-screen bg-zinc-950 flex flex-col">
+        <div className="border-b border-zinc-800 px-6 py-3 flex justify-end">
+          <button onClick={onExit} className="text-sm text-zinc-600 hover:text-zinc-400 transition">✕ Exit</button>
+        </div>
+        <div className="flex-1 flex items-center justify-center px-6">
         <div className="max-w-md w-full text-center">
           <div className="text-xs uppercase tracking-widest text-brand-400 mb-3">Daily Warm-up</div>
           <h1 className="text-3xl font-bold text-zinc-100 mb-2">
@@ -93,6 +98,7 @@ export function DailyLesson({ questions, vocabItems, pendingCount, totalComplete
             Start →
           </button>
         </div>
+        </div>
       </div>
     )
   }
@@ -125,7 +131,8 @@ export function DailyLesson({ questions, vocabItems, pendingCount, totalComplete
     return (
       <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
         <div className="border-b border-zinc-800 px-6 py-3 flex items-center gap-4">
-          <span className="text-xs text-zinc-600 uppercase tracking-wider">Daily Warm-up · {tierLabel}</span>
+          <button onClick={onExit} className="text-sm text-zinc-600 hover:text-zinc-400 transition shrink-0">✕</button>
+          <span className="text-xs text-zinc-600 uppercase tracking-wider shrink-0">Daily Warm-up · {tierLabel}</span>
           <div className="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
             <div
               className="h-full bg-brand-500 rounded-full transition-all duration-300"
@@ -198,7 +205,8 @@ export function DailyLesson({ questions, vocabItems, pendingCount, totalComplete
     return (
       <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
         <div className="border-b border-zinc-800 px-6 py-3 flex items-center gap-4">
-          <span className="text-xs text-zinc-600 uppercase tracking-wider">Vocab Flashcard</span>
+          <button onClick={onExit} className="text-sm text-zinc-600 hover:text-zinc-400 transition shrink-0">✕</button>
+          <span className="text-xs text-zinc-600 uppercase tracking-wider shrink-0">Vocab Flashcard</span>
           <div className="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
             <div
               className="h-full bg-brand-500 rounded-full transition-all duration-300"
