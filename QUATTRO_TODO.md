@@ -121,7 +121,7 @@ When everything is `[x]`, the loop stops.
 - [x] 103 — subjunctive-weirdo-triggers-overview
 - [x] 104 — subjunctive-after-querer-and-volition
 - [x] 105 — subjunctive-after-emotion-verbs
-- [ ] 106 — subjunctive-after-impersonal-expressions
+- [x] 106 — subjunctive-after-impersonal-expressions
 - [ ] 107 — subjunctive-after-doubt-and-denial
 - [ ] 108 — subjunctive-after-ojala-and-quizas
 - [ ] 109 — subjunctive-in-adjective-clauses
