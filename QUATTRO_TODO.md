@@ -152,7 +152,7 @@ When everything is `[x]`, the loop stops.
 - [x] 134 — connectors-for-essays-causal
 - [x] 135 — connectors-for-essays-conclusive
 - [x] 136 — reported-speech-statements
-- [ ] 137 — reported-speech-questions-and-commands
+- [x] 137 — reported-speech-questions-and-commands
 - [ ] 138 — verbs-of-becoming-ponerse-volverse-hacerse-llegar-a-ser
 - [ ] 139 — verbs-that-require-prepositions
 - [ ] 140 — false-cognates-top-50
