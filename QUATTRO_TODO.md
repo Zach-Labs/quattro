@@ -127,7 +127,7 @@ When everything is `[x]`, the loop stops.
 - [x] 109 — subjunctive-in-adjective-clauses
 - [x] 110 — subjunctive-in-adverbial-clauses-cuando-aunque
 - [x] 111 — subjunctive-in-adverbial-clauses-para-que-antes-de-que
-- [ ] 112 — imperfect-subjunctive-formation
+- [x] 112 — imperfect-subjunctive-formation
 - [ ] 113 — imperfect-subjunctive-uses
 - [ ] 114 — sequence-of-tenses-with-subjunctive
 - [ ] 115 — si-clauses-real-conditions
