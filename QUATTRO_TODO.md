@@ -160,7 +160,7 @@ When everything is `[x]`, the loop stops.
 - [x] 142 — idiomatic-expressions-with-hacer
 - [x] 143 — idiomatic-expressions-with-dar
 - [x] 144 — idiomatic-expressions-with-estar
-- [ ] 145 — register-formal-vs-informal-writing
+- [x] 145 — register-formal-vs-informal-writing
 - [ ] 146 — register-academic-vs-conversational
 - [ ] 147 — discourse-markers-pues-bueno-o-sea
 - [ ] 148 — circumlocution-strategies-when-vocab-fails
