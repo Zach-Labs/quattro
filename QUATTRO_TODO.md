@@ -70,7 +70,7 @@ When everything is `[x]`, the loop stops.
 - [x] 055 — saber-vs-conocer
 - [x] 056 — direct-object-pronouns
 - [x] 057 — indirect-object-pronouns
-- [ ] 058 — double-object-pronouns
+- [x] 058 — double-object-pronouns
 - [ ] 059 — reflexive-verbs-formation
 - [ ] 060 — reflexive-verbs-daily-routine
 - [ ] 061 — reciprocal-reflexives-nos-vemos
