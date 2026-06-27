@@ -47,7 +47,7 @@ When everything is `[x]`, the loop stops.
 - [x] 035 — demonstratives-este-ese-aquel
 - [x] 036 — gustar-and-similar-verbs
 - [x] 037 — body-parts-vocabulary
-- [ ] 038 — clothing-vocabulary
+- [x] 038 — clothing-vocabulary
 - [ ] 039 — food-and-drinks-vocabulary
 - [ ] 040 — restaurant-and-ordering
 - [ ] 041 — house-and-rooms-vocabulary
