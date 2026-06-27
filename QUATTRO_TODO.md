@@ -18,7 +18,7 @@ When everything is `[x]`, the loop stops.
 - [x] 006 — numbers-31-to-100
 - [x] 007 — numbers-100-to-1-million
 - [x] 008 — days-months-seasons
-- [ ] 009 — telling-time
+- [x] 009 — telling-time
 - [ ] 010 — dates-and-birthdays
 - [ ] 011 — subject-pronouns-yo-tu-el-ella
 - [ ] 012 — ser-present-tense-conjugation
