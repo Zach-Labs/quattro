@@ -122,7 +122,7 @@ When everything is `[x]`, the loop stops.
 - [x] 104 — subjunctive-after-querer-and-volition
 - [x] 105 — subjunctive-after-emotion-verbs
 - [x] 106 — subjunctive-after-impersonal-expressions
-- [ ] 107 — subjunctive-after-doubt-and-denial
+- [x] 107 — subjunctive-after-doubt-and-denial
 - [ ] 108 — subjunctive-after-ojala-and-quizas
 - [ ] 109 — subjunctive-in-adjective-clauses
 - [ ] 110 — subjunctive-in-adverbial-clauses-cuando-aunque
