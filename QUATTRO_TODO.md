@@ -64,7 +64,7 @@ When everything is `[x]`, the loop stops.
 ## Tier 2 — Building (A1 → A2) · Lessons 051–100
 
 - [x] 051 — stem-changing-verbs-e-to-ie
-- [ ] 052 — stem-changing-verbs-o-to-ue
+- [x] 052 — stem-changing-verbs-o-to-ue
 - [ ] 053 — stem-changing-verbs-e-to-i
 - [ ] 054 — irregular-yo-form-verbs-hacer-poner-salir
 - [ ] 055 — saber-vs-conocer
