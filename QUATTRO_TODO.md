@@ -222,7 +222,7 @@ When everything is `[x]`, the loop stops.
 - [x] 196 — cultural-comparison-paraguay-bilingualism-guarani
 - [x] 197 — cultural-comparison-bolivia-andean-cosmology
 - [x] 198 — cultural-comparison-el-salvador-civil-war-memory
-- [ ] 199 — cultural-comparison-nicaragua-literature-and-revolution
+- [x] 199 — cultural-comparison-nicaragua-literature-and-revolution
 - [ ] 200 — cultural-comparison-panama-canal-and-identity
 - [ ] 201 — cultural-comparison-costa-rica-eco-tourism
 - [ ] 202 — cultural-comparison-us-latino-chicano-movement
