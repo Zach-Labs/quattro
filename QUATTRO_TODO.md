@@ -69,7 +69,7 @@ When everything is `[x]`, the loop stops.
 - [x] 054 — irregular-yo-form-verbs-hacer-poner-salir
 - [x] 055 — saber-vs-conocer
 - [x] 056 — direct-object-pronouns
-- [ ] 057 — indirect-object-pronouns
+- [x] 057 — indirect-object-pronouns
 - [ ] 058 — double-object-pronouns
 - [ ] 059 — reflexive-verbs-formation
 - [ ] 060 — reflexive-verbs-daily-routine
