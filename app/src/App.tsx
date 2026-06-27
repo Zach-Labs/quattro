@@ -1,46 +1,15 @@
 import { useEffect, useState } from 'react'
+import { lessons, getLessonByNumber } from './data/lessons'
+import { LessonIndex } from './components/LessonIndex'
+import { LessonReader } from './components/LessonReader'
 
 const EXAM_DATE = new Date('2027-05-11T08:00:00')
 const TARGET_SCORE = 4
 
-const sections = [
-  {
-    id: 'reading',
-    title: 'Interpretive Reading',
-    subtitle: 'Print MCQs · 30 questions · 40 min',
-    status: 'planned',
-  },
-  {
-    id: 'listening',
-    title: 'Interpretive Listening',
-    subtitle: 'Audio + Audio/Print MCQs · 35 questions · 55 min',
-    status: 'planned',
-  },
-  {
-    id: 'email',
-    title: 'Email Reply',
-    subtitle: 'Interpersonal Writing · 15 min',
-    status: 'planned',
-  },
-  {
-    id: 'essay',
-    title: 'Argumentative Essay',
-    subtitle: 'Presentational Writing · 55 min · 3 sources',
-    status: 'planned',
-  },
-  {
-    id: 'conversation',
-    title: 'Simulated Conversation',
-    subtitle: 'Interpersonal Speaking · 5 min',
-    status: 'planned',
-  },
-  {
-    id: 'culture',
-    title: 'Cultural Comparison',
-    subtitle: 'Presentational Speaking · 4 min',
-    status: 'planned',
-  },
-]
+type View =
+  | { kind: 'home' }
+  | { kind: 'lesson-index' }
+  | { kind: 'lesson'; number: number }
 
 function useCountdown(target: Date) {
   const [now, setNow] = useState(() => new Date())
@@ -55,7 +24,66 @@ function useCountdown(target: Date) {
   return { days, hours, minutes }
 }
 
-function App() {
+const practiceModules = [
+  {
+    id: 'lessons',
+    title: 'Lesson Library',
+    subtitle: `${lessons.length} lessons · Foundation through AP Exam Prep`,
+    status: 'ready',
+    view: { kind: 'lesson-index' } as View,
+  },
+  {
+    id: 'reading',
+    title: 'Interpretive Reading',
+    subtitle: 'Print MCQs · 30 questions · 40 min',
+    status: 'coming soon',
+    view: null,
+  },
+  {
+    id: 'listening',
+    title: 'Interpretive Listening',
+    subtitle: 'Audio MCQs · 35 questions · 55 min',
+    status: 'coming soon',
+    view: null,
+  },
+  {
+    id: 'email',
+    title: 'Email Reply',
+    subtitle: 'Interpersonal Writing · 15 min',
+    status: 'coming soon',
+    view: null,
+  },
+  {
+    id: 'essay',
+    title: 'Argumentative Essay',
+    subtitle: 'Presentational Writing · 55 min · 3 sources',
+    status: 'coming soon',
+    view: null,
+  },
+  {
+    id: 'conversation',
+    title: 'Simulated Conversation',
+    subtitle: 'Interpersonal Speaking · 5 turns · 20 sec each',
+    status: 'coming soon',
+    view: null,
+  },
+  {
+    id: 'culture',
+    title: 'Cultural Comparison',
+    subtitle: 'Presentational Speaking · 2 min',
+    status: 'coming soon',
+    view: null,
+  },
+  {
+    id: 'exam',
+    title: 'Full Exam Simulation',
+    subtitle: 'All sections · ~3 hours · Scored /85',
+    status: 'coming soon',
+    view: null,
+  },
+]
+
+function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
   const { days, hours, minutes } = useCountdown(EXAM_DATE)
 
   return (
@@ -101,21 +129,33 @@ function App() {
             Practice modules
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            {sections.map((s) => (
-              <div
-                key={s.id}
-                className="group rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 hover:border-brand-400/40 hover:bg-zinc-900/60 transition cursor-not-allowed"
+            {practiceModules.map((m) => (
+              <button
+                key={m.id}
+                onClick={() => m.view && onNavigate(m.view)}
+                disabled={!m.view}
+                className={`group rounded-xl border p-5 text-left transition ${
+                  m.view
+                    ? 'border-zinc-700 bg-zinc-900/40 hover:border-brand-400/50 hover:bg-zinc-900/70 cursor-pointer'
+                    : 'border-zinc-800 bg-zinc-900/20 cursor-not-allowed opacity-60'
+                }`}
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <h3 className="font-semibold text-zinc-100">{s.title}</h3>
-                    <p className="text-sm text-zinc-500 mt-1">{s.subtitle}</p>
+                    <h3 className={`font-semibold ${m.view ? 'text-zinc-100' : 'text-zinc-400'}`}>
+                      {m.title}
+                    </h3>
+                    <p className="text-sm text-zinc-500 mt-1">{m.subtitle}</p>
                   </div>
-                  <span className="text-xs uppercase tracking-wider text-zinc-600">
-                    {s.status}
+                  <span
+                    className={`text-xs uppercase tracking-wider ${
+                      m.status === 'ready' ? 'text-brand-400' : 'text-zinc-600'
+                    }`}
+                  >
+                    {m.status}
                   </span>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </section>
@@ -128,4 +168,31 @@ function App() {
   )
 }
 
-export default App
+export default function App() {
+  const [view, setView] = useState<View>({ kind: 'home' })
+
+  if (view.kind === 'lesson-index') {
+    return (
+      <LessonIndex
+        onSelect={(n) => setView({ kind: 'lesson', number: n })}
+        onBack={() => setView({ kind: 'home' })}
+      />
+    )
+  }
+
+  if (view.kind === 'lesson') {
+    const lesson = getLessonByNumber(view.number)
+    if (!lesson) return null
+    const idx = lessons.indexOf(lesson)
+    return (
+      <LessonReader
+        lesson={lesson}
+        onPrev={idx > 0 ? () => setView({ kind: 'lesson', number: lessons[idx - 1].number }) : null}
+        onNext={idx < lessons.length - 1 ? () => setView({ kind: 'lesson', number: lessons[idx + 1].number }) : null}
+        onBack={() => setView({ kind: 'lesson-index' })}
+      />
+    )
+  }
+
+  return <Home onNavigate={setView} />
+}
