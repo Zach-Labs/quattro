@@ -20,7 +20,7 @@ When everything is `[x]`, the loop stops.
 - [x] 008 — days-months-seasons
 - [x] 009 — telling-time
 - [x] 010 — dates-and-birthdays
-- [ ] 011 — subject-pronouns-yo-tu-el-ella
+- [x] 011 — subject-pronouns-yo-tu-el-ella
 - [ ] 012 — ser-present-tense-conjugation
 - [ ] 013 — estar-present-tense-conjugation
 - [ ] 014 — ser-vs-estar-identity-vs-state
