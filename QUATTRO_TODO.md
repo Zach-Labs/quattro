@@ -89,7 +89,7 @@ When everything is `[x]`, the loop stops.
 - [x] 074 — past-progressive-estaba-gerundio
 - [x] 075 — future-tense-ir-a-vs-simple-future
 - [x] 076 — simple-future-irregular-stems
-- [ ] 077 — conditional-tense-formation
+- [x] 077 — conditional-tense-formation
 - [ ] 078 — conditional-uses-politeness-and-hypothetical
 - [ ] 079 — por-vs-para-the-systematic-rule
 - [ ] 080 — por-vs-para-fixed-expressions
