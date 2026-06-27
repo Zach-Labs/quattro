@@ -39,7 +39,7 @@ When everything is `[x]`, the loop stops.
 - [x] 027 — common-irregular-verbs-tener-venir-decir
 - [x] 028 — ir-and-ir-a-infinitive
 - [x] 029 — hacer-and-weather-expressions
-- [ ] 030 — question-words-que-quien-cuando-donde
+- [x] 030 — question-words-que-quien-cuando-donde
 - [ ] 031 — yes-no-questions-and-tag-questions
 - [ ] 032 — negation-no-nunca-nadie-nada
 - [ ] 033 — common-prepositions-en-de-a-con-sin
