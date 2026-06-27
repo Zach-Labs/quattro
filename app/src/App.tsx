@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { lessons, getLessonByNumber } from './data/lessons'
 import { readingSet, listeningSet } from './data/mcqSets'
+import { loadProgress, saveProgress, addMCQResult } from './data/progress'
 import { LessonIndex } from './components/LessonIndex'
 import { LessonReader } from './components/LessonReader'
 import { MCQPractice } from './components/MCQPractice'
+import { Dashboard } from './components/Dashboard'
 
 const EXAM_DATE = new Date('2027-05-11T08:00:00')
 const TARGET_SCORE = 4
@@ -14,6 +16,7 @@ type View =
   | { kind: 'lesson'; number: number }
   | { kind: 'mcq-reading' }
   | { kind: 'mcq-listening' }
+  | { kind: 'dashboard' }
 
 function useCountdown(target: Date) {
   const [now, setNow] = useState(() => new Date())
@@ -29,6 +32,13 @@ function useCountdown(target: Date) {
 }
 
 const practiceModules = [
+  {
+    id: 'dashboard',
+    title: 'Progress Dashboard',
+    subtitle: 'Mock exam scores · skill ratings · AP estimate',
+    status: 'ready',
+    view: { kind: 'dashboard' } as View,
+  },
   {
     id: 'lessons',
     title: 'Lesson Library',
@@ -175,12 +185,20 @@ function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
 export default function App() {
   const [view, setView] = useState<View>({ kind: 'home' })
 
+  if (view.kind === 'dashboard') {
+    return <Dashboard onBack={() => setView({ kind: 'home' })} />
+  }
+
   if (view.kind === 'mcq-reading') {
     return (
       <MCQPractice
         set={readingSet}
         onBack={() => setView({ kind: 'home' })}
-        onComplete={() => setView({ kind: 'home' })}
+        onComplete={(score, total, section) => {
+          const updated = addMCQResult(loadProgress(), section, score, total)
+          saveProgress(updated)
+          setView({ kind: 'dashboard' })
+        }}
       />
     )
   }
@@ -190,7 +208,11 @@ export default function App() {
       <MCQPractice
         set={listeningSet}
         onBack={() => setView({ kind: 'home' })}
-        onComplete={() => setView({ kind: 'home' })}
+        onComplete={(score, total, section) => {
+          const updated = addMCQResult(loadProgress(), section, score, total)
+          saveProgress(updated)
+          setView({ kind: 'dashboard' })
+        }}
       />
     )
   }
