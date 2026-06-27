@@ -85,7 +85,7 @@ When everything is `[x]`, the loop stops.
 - [x] 070 — imperfect-tense-irregular
 - [x] 071 — preterite-vs-imperfect-narrative-spine
 - [x] 072 — preterite-vs-imperfect-trigger-words
-- [ ] 073 — preterite-vs-imperfect-changing-meaning-verbs
+- [x] 073 — preterite-vs-imperfect-changing-meaning-verbs
 - [ ] 074 — past-progressive-estaba-gerundio
 - [ ] 075 — future-tense-ir-a-vs-simple-future
 - [ ] 076 — simple-future-irregular-stems
