@@ -30,7 +30,7 @@ When everything is `[x]`, the loop stops.
 - [x] 018 — adjective-agreement-gender-and-number
 - [x] 019 — adjective-placement-before-or-after
 - [x] 020 — colors
-- [ ] 021 — family-vocabulary
+- [x] 021 — family-vocabulary
 - [ ] 022 — describing-people-physical
 - [ ] 023 — describing-people-personality
 - [ ] 024 — regular-ar-verbs-present-tense
