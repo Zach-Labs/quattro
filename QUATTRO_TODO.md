@@ -172,7 +172,7 @@ When everything is `[x]`, the loop stops.
 ### 4a — Theme deep dives (151–180)
 
 - [x] 151 — theme-personal-identity-vocabulary-and-readings
-- [ ] 152 — theme-personal-identity-essay-prompts
+- [x] 152 — theme-personal-identity-essay-prompts
 - [ ] 153 — theme-public-identity-vocabulary-and-readings
 - [ ] 154 — theme-public-identity-essay-prompts
 - [ ] 155 — theme-contemporary-life-leisure-and-travel
