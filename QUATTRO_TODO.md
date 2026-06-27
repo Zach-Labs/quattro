@@ -101,7 +101,7 @@ When everything is `[x]`, the loop stops.
 - [x] 086 — possessive-pronouns-mio-tuyo
 - [x] 087 — neuter-lo-and-lo-que
 - [x] 088 — informal-commands-affirmative
-- [ ] 089 — informal-commands-negative
+- [x] 089 — informal-commands-negative
 - [ ] 090 — formal-commands-usted-ustedes
 - [ ] 091 — nosotros-commands-let-us
 - [ ] 092 — placement-of-pronouns-with-commands
