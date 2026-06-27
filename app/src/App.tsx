@@ -10,7 +10,10 @@ import {
   accuracyToRating,
   syncDailyStreak,
   completeDailyLesson,
+  bankDailySession,
+  reviewDailySession,
   markVocabResult,
+  type LessonCompletion,
 } from './data/progress'
 import { getWarmupQuestions } from './data/warmupQuestions'
 import { LessonIndex } from './components/LessonIndex'
@@ -19,19 +22,25 @@ import { MCQPractice } from './components/MCQPractice'
 import { Dashboard } from './components/Dashboard'
 import { ExamSimulation } from './components/ExamSimulation'
 import { DailyLesson } from './components/DailyLesson'
+import { EmailReply } from './components/EmailReply'
+import { SimulatedConversation } from './components/SimulatedConversation'
 
 const EXAM_DATE = new Date('2027-05-11T08:00:00')
 const TARGET_SCORE = 4
 
+type DailyMode = 'gate' | 'review' | 'bank'
+
 type View =
   | { kind: 'home' }
-  | { kind: 'daily-lesson' }
+  | { kind: 'daily-lesson'; mode: DailyMode }
   | { kind: 'lesson-index' }
   | { kind: 'lesson'; number: number }
   | { kind: 'mcq-reading' }
   | { kind: 'mcq-listening' }
   | { kind: 'dashboard' }
   | { kind: 'exam' }
+  | { kind: 'email-reply' }
+  | { kind: 'conversation' }
 
 function useCountdown(target: Date) {
   const [now, setNow] = useState(() => new Date())
@@ -52,9 +61,10 @@ const GATED_IDS = new Set(['dashboard', 'reading', 'listening', 'exam', 'lessons
 interface HomeProps {
   onNavigate: (v: View) => void
   pendingCount: number
+  bankedSessions: number
 }
 
-function Home({ onNavigate, pendingCount }: HomeProps) {
+function Home({ onNavigate, pendingCount, bankedSessions }: HomeProps) {
   const { days, hours, minutes, seconds } = useCountdown(EXAM_DATE)
   const isLocked = pendingCount > 0
 
@@ -87,9 +97,21 @@ function Home({ onNavigate, pendingCount }: HomeProps) {
       status: 'ready',
       view: { kind: 'mcq-listening' } as View,
     },
-    { id: 'email', title: 'Email Reply', subtitle: 'Interpersonal Writing · 15 min', status: 'coming soon', view: null },
+    {
+      id: 'email',
+      title: 'Email Reply',
+      subtitle: 'Interpersonal Writing · 15 min · 3 prompts',
+      status: 'ready',
+      view: { kind: 'email-reply' } as View,
+    },
+    {
+      id: 'conversation',
+      title: 'Simulated Conversation',
+      subtitle: 'Interpersonal Speaking · 5 turns · 20 sec each',
+      status: 'ready',
+      view: { kind: 'conversation' } as View,
+    },
     { id: 'essay', title: 'Argumentative Essay', subtitle: 'Presentational Writing · 55 min · 3 sources', status: 'coming soon', view: null },
-    { id: 'conversation', title: 'Simulated Conversation', subtitle: 'Interpersonal Speaking · 5 turns · 20 sec each', status: 'coming soon', view: null },
     { id: 'culture', title: 'Cultural Comparison', subtitle: 'Presentational Speaking · 2 min', status: 'coming soon', view: null },
     {
       id: 'exam',
@@ -150,7 +172,7 @@ function Home({ onNavigate, pendingCount }: HomeProps) {
         {isLocked ? (
           <section className="mb-8">
             <button
-              onClick={() => onNavigate({ kind: 'daily-lesson' })}
+              onClick={() => onNavigate({ kind: 'daily-lesson', mode: 'gate' })}
               className="w-full rounded-2xl border-2 border-brand-500/60 bg-brand-950/30 p-6 text-left hover:border-brand-400 hover:bg-brand-950/50 transition"
             >
               <div className="flex items-center justify-between">
@@ -160,6 +182,11 @@ function Home({ onNavigate, pendingCount }: HomeProps) {
                     <span className="text-xs bg-brand-900/60 text-brand-300 px-2 py-0.5 rounded-full">
                       {pendingCount} session{pendingCount > 1 ? 's' : ''} owed
                     </span>
+                    {bankedSessions > 0 && (
+                      <span className="text-xs bg-green-900/40 text-green-300 px-2 py-0.5 rounded-full">
+                        {bankedSessions} banked
+                      </span>
+                    )}
                   </div>
                   <p className="text-sm text-zinc-400">
                     5 adaptive questions · complete to unlock all modules
@@ -171,9 +198,30 @@ function Home({ onNavigate, pendingCount }: HomeProps) {
           </section>
         ) : (
           <section className="mb-8">
-            <div className="rounded-2xl border border-green-800/30 bg-green-950/10 px-6 py-4 flex items-center gap-3">
-              <span className="text-green-400 text-lg">✓</span>
-              <p className="text-sm text-green-300">Today's warm-up done — all modules unlocked</p>
+            <div className="rounded-2xl border border-green-800/30 bg-green-950/10 px-6 py-4 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="text-green-400 text-lg">✓</span>
+                <div>
+                  <p className="text-sm text-green-300">Today's warm-up done — all modules unlocked</p>
+                  {bankedSessions > 0 && (
+                    <p className="text-xs text-green-600 mt-0.5">{bankedSessions} future session{bankedSessions > 1 ? 's' : ''} banked</p>
+                  )}
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => onNavigate({ kind: 'daily-lesson', mode: 'review' })}
+                  className="text-xs px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:border-zinc-500 transition"
+                >
+                  ↺ Review session
+                </button>
+                <button
+                  onClick={() => onNavigate({ kind: 'daily-lesson', mode: 'bank' })}
+                  className="text-xs px-3 py-1.5 rounded-lg border border-brand-700/50 text-brand-400 hover:bg-brand-950/40 transition"
+                >
+                  + Bank a future session
+                </button>
+              </div>
             </div>
           </section>
         )}
@@ -190,7 +238,7 @@ function Home({ onNavigate, pendingCount }: HomeProps) {
                   key={m.id}
                   onClick={() => {
                     if (gated) {
-                      onNavigate({ kind: 'daily-lesson' })
+                      onNavigate({ kind: 'daily-lesson', mode: 'gate' })
                     } else if (m.view) {
                       onNavigate(m.view)
                     }
@@ -235,14 +283,26 @@ function Home({ onNavigate, pendingCount }: HomeProps) {
 export default function App() {
   const [view, setView] = useState<View>({ kind: 'home' })
   const [pendingCount, setPendingCount] = useState(0)
+  const [bankedSessions, setBankedSessions] = useState(0)
+  const [lessonCompletion, setLessonCompletion] = useState<Record<number, LessonCompletion>>({})
 
-  // Sync daily streak on mount
   useEffect(() => {
     const raw = loadProgress()
     const synced = syncDailyStreak(raw)
     if (synced !== raw) saveProgress(synced)
     setPendingCount(synced.dailyStreak.pendingCount)
+    setBankedSessions(synced.dailyStreak.bankedSessions ?? 0)
+    setLessonCompletion(synced.lessonCompletion ?? {})
   }, [])
+
+  // Reload completion when returning to lesson index
+  useEffect(() => {
+    if (view.kind === 'lesson-index' || view.kind === 'home') {
+      const prog = loadProgress()
+      setLessonCompletion(prog.lessonCompletion ?? {})
+      setBankedSessions(prog.dailyStreak.bankedSessions ?? 0)
+    }
+  }, [view.kind])
 
   if (view.kind === 'daily-lesson') {
     const progress = loadProgress()
@@ -250,6 +310,12 @@ export default function App() {
     const vocabItems = [...progress.vocabWeaknesses]
       .sort((a, b) => b.unknownCount - a.unknownCount)
       .slice(0, 2)
+    const mode = view.mode
+
+    const modeLabel =
+      mode === 'review' ? 'Review session (no streak effect)'
+      : mode === 'bank' ? 'Bank a future session'
+      : undefined
 
     return (
       <DailyLesson
@@ -257,17 +323,33 @@ export default function App() {
         vocabItems={vocabItems}
         pendingCount={progress.dailyStreak.pendingCount}
         totalCompleted={progress.dailyStreak.totalCompleted}
+        modeLabel={modeLabel}
         onExit={() => setView({ kind: 'home' })}
         onComplete={(vocabResults) => {
           let updated = loadProgress()
           vocabResults.forEach(({ word, known }) => {
             updated = markVocabResult(updated, word, known)
           })
-          updated = completeDailyLesson(updated)
+
+          if (mode === 'gate') {
+            updated = completeDailyLesson(updated)
+          } else if (mode === 'bank') {
+            updated = bankDailySession(updated)
+          } else {
+            updated = reviewDailySession(updated)
+          }
+
           saveProgress(updated)
           const newPending = updated.dailyStreak.pendingCount
+          const newBanked = updated.dailyStreak.bankedSessions ?? 0
           setPendingCount(newPending)
-          setView({ kind: newPending > 0 ? 'daily-lesson' : 'home' })
+          setBankedSessions(newBanked)
+
+          if (mode === 'gate' && newPending > 0) {
+            setView({ kind: 'daily-lesson', mode: 'gate' })
+          } else {
+            setView({ kind: 'home' })
+          }
         }}
       />
     )
@@ -275,6 +357,14 @@ export default function App() {
 
   if (view.kind === 'dashboard') {
     return <Dashboard onBack={() => setView({ kind: 'home' })} />
+  }
+
+  if (view.kind === 'email-reply') {
+    return <EmailReply onBack={() => setView({ kind: 'home' })} />
+  }
+
+  if (view.kind === 'conversation') {
+    return <SimulatedConversation onBack={() => setView({ kind: 'home' })} />
   }
 
   if (view.kind === 'mcq-reading') {
@@ -332,6 +422,7 @@ export default function App() {
       <LessonIndex
         onSelect={(n) => setView({ kind: 'lesson', number: n })}
         onBack={() => setView({ kind: 'home' })}
+        completion={lessonCompletion}
       />
     )
   }
@@ -350,5 +441,5 @@ export default function App() {
     )
   }
 
-  return <Home onNavigate={setView} pendingCount={pendingCount} />
+  return <Home onNavigate={setView} pendingCount={pendingCount} bankedSessions={bankedSessions} />
 }
