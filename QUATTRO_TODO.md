@@ -32,7 +32,7 @@ When everything is `[x]`, the loop stops.
 - [x] 020 — colors
 - [x] 021 — family-vocabulary
 - [x] 022 — describing-people-physical
-- [ ] 023 — describing-people-personality
+- [x] 023 — describing-people-personality
 - [ ] 024 — regular-ar-verbs-present-tense
 - [ ] 025 — regular-er-verbs-present-tense
 - [ ] 026 — regular-ir-verbs-present-tense
