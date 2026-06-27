@@ -260,7 +260,7 @@ When everything is `[x]`, the loop stops.
 - [x] 228 — interpretive-reading-literary-excerpt-practice
 - [x] 229 — interpretive-reading-chart-and-infographic
 - [x] 230 — interpretive-reading-formal-letter-practice
-- [ ] 231 — interpretive-listening-strategy-prediction
+- [x] 231 — interpretive-listening-strategy-prediction
 - [ ] 232 — interpretive-listening-podcast-practice
 - [ ] 233 — interpretive-listening-interview-practice
 - [ ] 234 — interpretive-listening-announcement-practice
