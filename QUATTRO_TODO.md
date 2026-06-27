@@ -100,7 +100,7 @@ When everything is `[x]`, the loop stops.
 - [x] 085 — demonstrative-pronouns-with-accent
 - [x] 086 — possessive-pronouns-mio-tuyo
 - [x] 087 — neuter-lo-and-lo-que
-- [ ] 088 — informal-commands-affirmative
+- [x] 088 — informal-commands-affirmative
 - [ ] 089 — informal-commands-negative
 - [ ] 090 — formal-commands-usted-ustedes
 - [ ] 091 — nosotros-commands-let-us
