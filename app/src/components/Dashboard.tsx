@@ -4,6 +4,8 @@ import {
   saveProgress,
   totalScore,
   apScoreEstimate,
+  getDueCount,
+  getDomainAccuracy,
   type ProgressData,
   type MockExamScores,
 } from '../data/progress'
@@ -142,6 +144,11 @@ export function Dashboard({ onBack }: Props) {
     (totals.filter((t) => t !== null).length || 1)
   const hasAny = totals.some((t) => t !== null)
 
+  const readingDue = getDueCount('1A', data.questionHistory)
+  const listeningDue = getDueCount('1B', data.questionHistory)
+  const readingAcc = getDomainAccuracy('1A', data.questionHistory)
+  const listeningAcc = getDomainAccuracy('1B', data.questionHistory)
+
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       <div className="sticky top-0 z-10 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur px-6 py-3 flex items-center justify-between">
@@ -248,9 +255,27 @@ export function Dashboard({ onBack }: Props) {
             <p className="text-sm text-zinc-500">
               Rate yourself 1–4 for each skill. 4 = consistent under timed conditions.
             </p>
-            {SKILL_SECTIONS.map((section) => (
+            {SKILL_SECTIONS.map((section) => {
+              const acc =
+                section.key === 'reading'
+                  ? readingAcc
+                  : section.key === 'listening'
+                  ? listeningAcc
+                  : null
+              return (
               <div key={section.key} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-5">
-                <h3 className="font-semibold text-zinc-200 mb-4">{section.label}</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold text-zinc-200">{section.label}</h3>
+                  {acc !== null && (
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                      acc >= 0.85 ? 'bg-green-900/40 text-green-300' :
+                      acc >= 0.70 ? 'bg-yellow-900/40 text-yellow-300' :
+                      'bg-red-900/40 text-red-300'
+                    }`}>
+                      {Math.round(acc * 100)}% lifetime accuracy
+                    </span>
+                  )}
+                </div>
                 <div className="space-y-3">
                   {section.skills.map((skill) => {
                     const current =
@@ -286,13 +311,31 @@ export function Dashboard({ onBack }: Props) {
                   })}
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
         )}
 
         {activeTab === 'history' && (
           <div>
             <h2 className="text-sm uppercase tracking-widest text-zinc-500 mb-6">MCQ Practice History</h2>
+
+            {(readingDue > 0 || listeningDue > 0) && (
+              <div className="mb-6 rounded-xl border border-amber-800/40 bg-amber-950/20 p-4 space-y-1">
+                <p className="text-sm font-semibold text-amber-300">Due for review</p>
+                {readingDue > 0 && (
+                  <p className="text-xs text-amber-400/80">
+                    Reading: {readingDue} question{readingDue > 1 ? 's' : ''} missed 3+ days ago — will appear first in your next Reading session
+                  </p>
+                )}
+                {listeningDue > 0 && (
+                  <p className="text-xs text-amber-400/80">
+                    Listening: {listeningDue} question{listeningDue > 1 ? 's' : ''} missed 3+ days ago — will appear first in your next Listening session
+                  </p>
+                )}
+              </div>
+            )}
+
             {data.mcqHistory.length === 0 ? (
               <p className="text-zinc-600 text-sm">No practice sessions yet. Complete a reading or listening session to see results here.</p>
             ) : (

@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react'
 import { lessons, getLessonByNumber } from './data/lessons'
 import { readingSet, listeningSet } from './data/mcqSets'
-import { loadProgress, saveProgress, addMCQResult } from './data/progress'
+import {
+  loadProgress,
+  saveProgress,
+  addMCQResult,
+  recordQuestionResult,
+  getDomainAccuracy,
+  accuracyToRating,
+} from './data/progress'
 import { LessonIndex } from './components/LessonIndex'
 import { LessonReader } from './components/LessonReader'
 import { MCQPractice } from './components/MCQPractice'
@@ -192,12 +199,21 @@ export default function App() {
   }
 
   if (view.kind === 'mcq-reading') {
+    const progress = loadProgress()
     return (
       <MCQPractice
         set={readingSet}
+        questionHistory={progress.questionHistory}
         onBack={() => setView({ kind: 'home' })}
-        onComplete={(score, total, section) => {
-          const updated = addMCQResult(loadProgress(), section, score, total)
+        onComplete={(score, total, section, results) => {
+          let updated = addMCQResult(loadProgress(), section, score, total)
+          results.forEach(({ questionNumber, correct }) => {
+            updated = recordQuestionResult(updated, section, questionNumber, correct)
+          })
+          const acc = getDomainAccuracy('1A', updated.questionHistory)
+          if (acc !== null) {
+            updated = { ...updated, autoRating: { ...updated.autoRating, reading: accuracyToRating(acc) } }
+          }
           saveProgress(updated)
           setView({ kind: 'dashboard' })
         }}
@@ -206,12 +222,21 @@ export default function App() {
   }
 
   if (view.kind === 'mcq-listening') {
+    const progress = loadProgress()
     return (
       <MCQPractice
         set={listeningSet}
+        questionHistory={progress.questionHistory}
         onBack={() => setView({ kind: 'home' })}
-        onComplete={(score, total, section) => {
-          const updated = addMCQResult(loadProgress(), section, score, total)
+        onComplete={(score, total, section, results) => {
+          let updated = addMCQResult(loadProgress(), section, score, total)
+          results.forEach(({ questionNumber, correct }) => {
+            updated = recordQuestionResult(updated, section, questionNumber, correct)
+          })
+          const acc = getDomainAccuracy('1B', updated.questionHistory)
+          if (acc !== null) {
+            updated = { ...updated, autoRating: { ...updated.autoRating, listening: accuracyToRating(acc) } }
+          }
           saveProgress(updated)
           setView({ kind: 'dashboard' })
         }}

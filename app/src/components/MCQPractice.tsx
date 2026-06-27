@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MCQSet, MCQQuestion } from '../data/parseMCQ'
+import { sortAdaptive, type QuestionHistory } from '../data/progress'
+
+export interface QuestionResult {
+  questionNumber: number
+  correct: boolean
+}
 
 interface Props {
   set: MCQSet
+  questionHistory: QuestionHistory
   onBack: () => void
-  onComplete: (score: number, total: number, section: '1A' | '1B') => void
+  onComplete: (score: number, total: number, section: '1A' | '1B', results: QuestionResult[]) => void
 }
 
 function useTimer(initialSeconds: number, running: boolean) {
@@ -28,46 +35,59 @@ function useTimer(initialSeconds: number, running: boolean) {
 
 type Phase = 'intro' | 'active' | 'review'
 
-export function MCQPractice({ set, onBack, onComplete }: Props) {
+export function MCQPractice({ set, questionHistory, onBack, onComplete }: Props) {
+  // Sort questions adaptively once at mount — wrong/overdue questions first
+  const [questions] = useState<MCQQuestion[]>(() =>
+    sortAdaptive(set.questions, set.section, questionHistory),
+  )
   const [phase, setPhase] = useState<Phase>('intro')
   const [current, setCurrent] = useState(0)
+  // Keyed by question number (not array index)
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [flagged, setFlagged] = useState<Set<number>>(new Set())
   const { remaining, formatted } = useTimer(set.timeLimitSeconds, phase === 'active')
 
-  const q: MCQQuestion | undefined = set.questions[current]
+  const q: MCQQuestion | undefined = questions[current]
+  const total = questions.length
 
-  // Auto-submit when time runs out
   useEffect(() => {
     if (phase === 'active' && remaining === 0) handleSubmit()
   }, [remaining, phase])
 
   function handleAnswer(letter: string) {
-    setAnswers((prev) => ({ ...prev, [current]: letter }))
+    if (!q) return
+    setAnswers((prev) => ({ ...prev, [q.number]: letter }))
   }
 
   function toggleFlag() {
+    if (!q) return
     setFlagged((prev) => {
       const next = new Set(prev)
-      if (next.has(current)) next.delete(current)
-      else next.add(current)
+      if (next.has(q.number)) next.delete(q.number)
+      else next.add(q.number)
       return next
     })
   }
 
   function handleSubmit() {
-    let score = 0
-    set.questions.forEach((q, i) => {
-      if (answers[i] === q.answer) score++
-    })
-    onComplete(score, set.questions.length, set.section)
+    const results: QuestionResult[] = questions.map((question) => ({
+      questionNumber: question.number,
+      correct: answers[question.number] === question.answer,
+    }))
+    const score = results.filter((r) => r.correct).length
+    onComplete(score, total, set.section, results)
     setPhase('review')
   }
 
   const answered = Object.keys(answers).length
-  const total = set.questions.length
 
+  // ─── Intro ────────────────────────────────────────────────────────────────
   if (phase === 'intro') {
+    const dueCount = questions.filter((question) => {
+      const rec = questionHistory[`${set.section}-${question.number}`]
+      return rec && rec.wrongCount > 0
+    }).length
+
     return (
       <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-6">
         <div className="max-w-lg w-full text-center">
@@ -79,6 +99,11 @@ export function MCQPractice({ set, onBack, onComplete }: Props) {
             {total} questions · {Math.round(set.timeLimitSeconds / 60)} minutes ·{' '}
             {(set.timeLimitSeconds / total).toFixed(0)}s per question
           </p>
+          {dueCount > 0 && (
+            <div className="mb-6 rounded-xl border border-amber-800/50 bg-amber-950/20 px-5 py-3 text-sm text-amber-300">
+              {dueCount} previously missed question{dueCount > 1 ? 's' : ''} prioritized first
+            </div>
+          )}
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 text-left text-sm text-zinc-400 mb-8 space-y-2">
             <p>• Read each question and all choices before selecting.</p>
             <p>• Use the flag button to mark questions to revisit.</p>
@@ -104,8 +129,17 @@ export function MCQPractice({ set, onBack, onComplete }: Props) {
     )
   }
 
+  // ─── Review ───────────────────────────────────────────────────────────────
   if (phase === 'review') {
-    const score = set.questions.filter((q, i) => answers[i] === q.answer).length
+    const score = questions.filter((question) => answers[question.number] === question.answer).length
+    // Sort review: wrong first, then correct
+    const reviewOrder = [...questions].sort((a, b) => {
+      const aRight = answers[a.number] === a.answer
+      const bRight = answers[b.number] === b.answer
+      if (aRight === bRight) return 0
+      return aRight ? 1 : -1
+    })
+
     return (
       <div className="min-h-screen bg-zinc-950 text-zinc-100">
         <div className="sticky top-0 z-10 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur px-6 py-3 flex justify-between items-center">
@@ -118,26 +152,37 @@ export function MCQPractice({ set, onBack, onComplete }: Props) {
           </div>
         </div>
         <div className="mx-auto max-w-2xl px-6 py-10 space-y-8">
-          <h2 className="text-xl font-bold">Review</h2>
-          {set.questions.map((q, i) => {
-            const selected = answers[i]
-            const correct = q.answer
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold">Review</h2>
+            <span className="text-xs text-zinc-600">Wrong answers shown first</span>
+          </div>
+          {reviewOrder.map((question) => {
+            const selected = answers[question.number]
+            const correct = question.answer
             const isRight = selected === correct
+            const rec = questionHistory[`${set.section}-${question.number}`]
             return (
               <div
-                key={i}
+                key={question.number}
                 className={`rounded-xl border p-5 ${isRight ? 'border-green-800/50 bg-green-950/20' : 'border-red-800/50 bg-red-950/20'}`}
               >
                 <div className="flex items-start gap-2 mb-3">
                   <span className={`text-xs mt-0.5 font-bold ${isRight ? 'text-green-400' : 'text-red-400'}`}>
                     {isRight ? '✓' : '✗'}
                   </span>
-                  <p className="text-sm text-zinc-200 font-medium">
-                    {q.number}. {q.text}
-                  </p>
+                  <div className="flex-1">
+                    <p className="text-sm text-zinc-200 font-medium">
+                      {question.number}. {question.text}
+                    </p>
+                    {!isRight && rec && rec.wrongCount > 1 && (
+                      <p className="text-xs text-red-400/70 mt-0.5">
+                        Missed {rec.wrongCount}× total — keep drilling this one
+                      </p>
+                    )}
+                  </div>
                 </div>
                 <div className="space-y-1.5 mb-3 ml-4">
-                  {q.choices.map((c) => {
+                  {question.choices.map((c) => {
                     const isCorrect = c.letter === correct
                     const isSelected = c.letter === selected
                     return (
@@ -157,8 +202,8 @@ export function MCQPractice({ set, onBack, onComplete }: Props) {
                     )
                   })}
                 </div>
-                {q.explanation && (
-                  <p className="text-xs text-zinc-500 ml-4 leading-relaxed">{q.explanation}</p>
+                {question.explanation && (
+                  <p className="text-xs text-zinc-500 ml-4 leading-relaxed">{question.explanation}</p>
                 )}
               </div>
             )
@@ -168,29 +213,29 @@ export function MCQPractice({ set, onBack, onComplete }: Props) {
     )
   }
 
+  // ─── Active ───────────────────────────────────────────────────────────────
   if (!q) return null
 
-  const timeIsLow = remaining < 300 // < 5 minutes
+  const timeIsLow = remaining < 300
+  const rec = questionHistory[`${set.section}-${q.number}`]
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
-      {/* Timer bar */}
       <div className="sticky top-0 z-10 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur">
         <div className="mx-auto max-w-2xl px-6 py-3 flex items-center justify-between gap-4">
           <button onClick={onBack} className="text-sm text-zinc-600 hover:text-zinc-400 transition">
             ✕
           </button>
-          {/* Progress dots */}
           <div className="flex gap-1 flex-wrap max-w-xs">
-            {set.questions.map((_, i) => (
+            {questions.map((dotQ, i) => (
               <button
-                key={i}
+                key={dotQ.number}
                 onClick={() => setCurrent(i)}
                 className={`w-2.5 h-2.5 rounded-full transition ${
                   i === current
                     ? 'bg-brand-400'
-                    : answers[i]
-                    ? flagged.has(i)
+                    : answers[dotQ.number]
+                    ? flagged.has(dotQ.number)
                       ? 'bg-yellow-500'
                       : 'bg-zinc-500'
                     : 'bg-zinc-800'
@@ -204,21 +249,27 @@ export function MCQPractice({ set, onBack, onComplete }: Props) {
         </div>
       </div>
 
-      {/* Question */}
       <div className="flex-1 mx-auto max-w-2xl w-full px-6 py-10">
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-xs text-zinc-600 font-mono">
-            Q {q.number} of {total} · {answered} answered
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-zinc-600 font-mono">
+              Q {current + 1}/{total} · {answered} answered
+            </span>
+            {rec && rec.wrongCount > 0 && (
+              <span className="text-xs text-amber-500/80 bg-amber-950/30 px-2 py-0.5 rounded-full">
+                Missed {rec.wrongCount}× before
+              </span>
+            )}
+          </div>
           <button
             onClick={toggleFlag}
             className={`text-xs px-2 py-1 rounded transition ${
-              flagged.has(current)
+              flagged.has(q.number)
                 ? 'text-yellow-400 bg-yellow-900/30'
                 : 'text-zinc-600 hover:text-zinc-400'
             }`}
           >
-            {flagged.has(current) ? '⚑ Flagged' : '⚐ Flag'}
+            {flagged.has(q.number) ? '⚑ Flagged' : '⚐ Flag'}
           </button>
         </div>
 
@@ -226,7 +277,7 @@ export function MCQPractice({ set, onBack, onComplete }: Props) {
 
         <div className="space-y-3">
           {q.choices.map((c) => {
-            const selected = answers[current] === c.letter
+            const selected = answers[q.number] === c.letter
             return (
               <button
                 key={c.letter}
@@ -247,7 +298,6 @@ export function MCQPractice({ set, onBack, onComplete }: Props) {
         </div>
       </div>
 
-      {/* Bottom nav */}
       <div className="border-t border-zinc-800 px-6 py-4">
         <div className="mx-auto max-w-2xl flex items-center justify-between">
           <button
