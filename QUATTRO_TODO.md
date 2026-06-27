@@ -198,7 +198,7 @@ When everything is `[x]`, the loop stops.
 - [x] 175 — citing-sources-in-the-argumentative-essay
 - [x] 176 — strong-essay-introductions
 - [x] 177 — strong-essay-thesis-statements
-- [ ] 178 — strong-essay-conclusions
+- [x] 178 — strong-essay-conclusions
 - [ ] 179 — common-essay-pitfalls-and-fixes
 - [ ] 180 — full-essay-practice-1
 
