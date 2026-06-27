@@ -6,6 +6,7 @@ import { LessonIndex } from './components/LessonIndex'
 import { LessonReader } from './components/LessonReader'
 import { MCQPractice } from './components/MCQPractice'
 import { Dashboard } from './components/Dashboard'
+import { ExamSimulation } from './components/ExamSimulation'
 
 const EXAM_DATE = new Date('2027-05-11T08:00:00')
 const TARGET_SCORE = 4
@@ -17,6 +18,7 @@ type View =
   | { kind: 'mcq-reading' }
   | { kind: 'mcq-listening' }
   | { kind: 'dashboard' }
+  | { kind: 'exam' }
 
 function useCountdown(target: Date) {
   const [now, setNow] = useState(() => new Date())
@@ -92,8 +94,8 @@ const practiceModules = [
     id: 'exam',
     title: 'Full Exam Simulation',
     subtitle: 'All sections · ~3 hours · Scored /85',
-    status: 'coming soon',
-    view: null,
+    status: 'ready',
+    view: { kind: 'exam' } as View,
   },
 ]
 
@@ -215,6 +217,10 @@ export default function App() {
         }}
       />
     )
+  }
+
+  if (view.kind === 'exam') {
+    return <ExamSimulation onBack={() => setView({ kind: 'home' })} />
   }
 
   if (view.kind === 'lesson-index') {
