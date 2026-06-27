@@ -274,7 +274,7 @@ When everything is `[x]`, the loop stops.
 ### 4e — Full mock exams (241–250)
 
 - [x] 241 — mock-exam-section-1-multiple-choice-set-1
-- [ ] 242 — mock-exam-section-1-multiple-choice-set-2
+- [x] 242 — mock-exam-section-1-multiple-choice-set-2
 - [ ] 243 — mock-exam-section-2-frq-set-1
 - [ ] 244 — mock-exam-section-2-frq-set-2
 - [ ] 245 — full-mock-exam-1-with-grading
