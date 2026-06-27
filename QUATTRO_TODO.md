@@ -163,7 +163,7 @@ When everything is `[x]`, the loop stops.
 - [x] 145 — register-formal-vs-informal-writing
 - [x] 146 — register-academic-vs-conversational
 - [x] 147 — discourse-markers-pues-bueno-o-sea
-- [ ] 148 — circumlocution-strategies-when-vocab-fails
+- [x] 148 — circumlocution-strategies-when-vocab-fails
 - [ ] 149 — common-error-patterns-self-correction-checklist
 - [ ] 150 — review-intermediate-mini-test
 
