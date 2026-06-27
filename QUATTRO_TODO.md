@@ -14,7 +14,7 @@ When everything is `[x]`, the loop stops.
 - [x] 002 — vowels-and-syllable-stress
 - [x] 003 — accent-marks-and-written-stress
 - [x] 004 — greetings-and-introductions
-- [ ] 005 — numbers-0-to-30
+- [x] 005 — numbers-0-to-30
 - [ ] 006 — numbers-31-to-100
 - [ ] 007 — numbers-100-to-1-million
 - [ ] 008 — days-months-seasons
