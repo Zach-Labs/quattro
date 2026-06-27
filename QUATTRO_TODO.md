@@ -141,7 +141,7 @@ When everything is `[x]`, the loop stops.
 - [x] 123 — past-perfect-subjunctive
 - [x] 124 — passive-voice-with-ser
 - [x] 125 — passive-se-construction
-- [ ] 126 — impersonal-se-construction
+- [x] 126 — impersonal-se-construction
 - [ ] 127 — accidental-se-for-unplanned-events
 - [ ] 128 — relative-pronouns-que-quien
 - [ ] 129 — relative-pronouns-el-que-el-cual
