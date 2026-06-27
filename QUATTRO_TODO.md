@@ -230,7 +230,7 @@ When everything is `[x]`, the loop stops.
 - [x] 204 — cultural-comparison-us-latino-cuban-american-miami
 - [x] 205 — cultural-comparison-region-vs-region-andes-vs-caribbean
 - [x] 206 — full-cultural-comparison-practice-1
-- [ ] 207 — full-cultural-comparison-practice-2
+- [x] 207 — full-cultural-comparison-practice-2
 - [ ] 208 — full-cultural-comparison-practice-3
 - [ ] 209 — full-cultural-comparison-practice-4
 - [ ] 210 — full-cultural-comparison-practice-5
