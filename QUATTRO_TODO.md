@@ -45,7 +45,7 @@ When everything is `[x]`, the loop stops.
 - [x] 033 — common-prepositions-en-de-a-con-sin
 - [x] 034 — possessive-adjectives-mi-tu-su
 - [x] 035 — demonstratives-este-ese-aquel
-- [ ] 036 — gustar-and-similar-verbs
+- [x] 036 — gustar-and-similar-verbs
 - [ ] 037 — body-parts-vocabulary
 - [ ] 038 — clothing-vocabulary
 - [ ] 039 — food-and-drinks-vocabulary
