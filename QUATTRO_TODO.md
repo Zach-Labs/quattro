@@ -13,7 +13,7 @@ When everything is `[x]`, the loop stops.
 - [x] 001 — alphabet-and-pronunciation
 - [x] 002 — vowels-and-syllable-stress
 - [x] 003 — accent-marks-and-written-stress
-- [ ] 004 — greetings-and-introductions
+- [x] 004 — greetings-and-introductions
 - [ ] 005 — numbers-0-to-30
 - [ ] 006 — numbers-31-to-100
 - [ ] 007 — numbers-100-to-1-million
