@@ -249,7 +249,7 @@ When everything is `[x]`, the loop stops.
 - [x] 220 — email-reply-practice-1
 - [x] 221 — email-reply-practice-2
 - [x] 222 — email-reply-practice-3
-- [ ] 223 — email-reply-practice-4
+- [x] 223 — email-reply-practice-4
 - [ ] 224 — email-reply-practice-5
 - [ ] 225 — speaking-pronunciation-drill-difficult-sounds
 
