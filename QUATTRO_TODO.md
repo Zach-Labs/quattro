@@ -50,7 +50,7 @@ When everything is `[x]`, the loop stops.
 - [x] 038 — clothing-vocabulary
 - [x] 039 — food-and-drinks-vocabulary
 - [x] 040 — restaurant-and-ordering
-- [ ] 041 — house-and-rooms-vocabulary
+- [x] 041 — house-and-rooms-vocabulary
 - [ ] 042 — furniture-and-household-items
 - [ ] 043 — daily-routine-vocabulary
 - [ ] 044 — school-and-classroom-vocabulary
