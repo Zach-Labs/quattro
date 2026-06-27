@@ -155,7 +155,7 @@ When everything is `[x]`, the loop stops.
 - [x] 137 — reported-speech-questions-and-commands
 - [x] 138 — verbs-of-becoming-ponerse-volverse-hacerse-llegar-a-ser
 - [x] 139 — verbs-that-require-prepositions
-- [ ] 140 — false-cognates-top-50
+- [x] 140 — false-cognates-top-50
 - [ ] 141 — idiomatic-expressions-with-tener
 - [ ] 142 — idiomatic-expressions-with-hacer
 - [ ] 143 — idiomatic-expressions-with-dar
