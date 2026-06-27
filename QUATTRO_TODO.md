@@ -196,7 +196,7 @@ When everything is `[x]`, the loop stops.
 - [x] 173 — cross-theme-vocabulary-current-events
 - [x] 174 — cross-theme-vocabulary-academic-discourse
 - [x] 175 — citing-sources-in-the-argumentative-essay
-- [ ] 176 — strong-essay-introductions
+- [x] 176 — strong-essay-introductions
 - [ ] 177 — strong-essay-thesis-statements
 - [ ] 178 — strong-essay-conclusions
 - [ ] 179 — common-essay-pitfalls-and-fixes
