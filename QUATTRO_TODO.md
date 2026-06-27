@@ -232,7 +232,7 @@ When everything is `[x]`, the loop stops.
 - [x] 206 — full-cultural-comparison-practice-1
 - [x] 207 — full-cultural-comparison-practice-2
 - [x] 208 — full-cultural-comparison-practice-3
-- [ ] 209 — full-cultural-comparison-practice-4
+- [x] 209 — full-cultural-comparison-practice-4
 - [ ] 210 — full-cultural-comparison-practice-5
 
 ### 4c — Speaking + conversation practice (211–225)
