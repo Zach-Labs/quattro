@@ -137,7 +137,7 @@ When everything is `[x]`, the loop stops.
 - [x] 119 — past-perfect-habia-hablado
 - [x] 120 — future-perfect-habre-hablado
 - [x] 121 — conditional-perfect-habria-hablado
-- [ ] 122 — present-perfect-subjunctive
+- [x] 122 — present-perfect-subjunctive
 - [ ] 123 — past-perfect-subjunctive
 - [ ] 124 — passive-voice-with-ser
 - [ ] 125 — passive-se-construction
