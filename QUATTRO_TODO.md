@@ -106,7 +106,7 @@ When everything is `[x]`, the loop stops.
 - [x] 091 — nosotros-commands-let-us
 - [x] 092 — placement-of-pronouns-with-commands
 - [x] 093 — travel-and-transportation-vocabulary
-- [ ] 094 — directions-and-locations
+- [x] 094 — directions-and-locations
 - [ ] 095 — health-and-doctor-vocabulary
 - [ ] 096 — emotions-and-feelings-vocabulary
 - [ ] 097 — money-banking-shopping-vocabulary
