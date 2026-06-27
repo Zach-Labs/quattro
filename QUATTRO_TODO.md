@@ -146,7 +146,7 @@ When everything is `[x]`, the loop stops.
 - [x] 128 — relative-pronouns-que-quien
 - [x] 129 — relative-pronouns-el-que-el-cual
 - [x] 130 — cuyo-and-relative-possessive
-- [ ] 131 — relative-adverbs-donde-cuando-como
+- [x] 131 — relative-adverbs-donde-cuando-como
 - [ ] 132 — connectors-for-essays-additive
 - [ ] 133 — connectors-for-essays-contrastive
 - [ ] 134 — connectors-for-essays-causal
