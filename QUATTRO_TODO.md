@@ -149,7 +149,7 @@ When everything is `[x]`, the loop stops.
 - [x] 131 — relative-adverbs-donde-cuando-como
 - [x] 132 — connectors-for-essays-additive
 - [x] 133 — connectors-for-essays-contrastive
-- [ ] 134 — connectors-for-essays-causal
+- [x] 134 — connectors-for-essays-causal
 - [ ] 135 — connectors-for-essays-conclusive
 - [ ] 136 — reported-speech-statements
 - [ ] 137 — reported-speech-questions-and-commands
