@@ -193,7 +193,7 @@ When everything is `[x]`, the loop stops.
 - [x] 170 — theme-global-challenges-environmental-issues
 - [x] 171 — theme-global-challenges-human-rights-and-migration
 - [x] 172 — theme-global-challenges-essay-prompts
-- [ ] 173 — cross-theme-vocabulary-current-events
+- [x] 173 — cross-theme-vocabulary-current-events
 - [ ] 174 — cross-theme-vocabulary-academic-discourse
 - [ ] 175 — citing-sources-in-the-argumentative-essay
 - [ ] 176 — strong-essay-introductions
