@@ -13,6 +13,8 @@ of eighteen multiple-choice questions in 40 minutes; check answers against
 the full answer key; and use the scoring guide to identify which question
 types and AP skills need additional review.
 
+**Real AP exam Section 1A:** 30 questions across 4–5 reading sources, 40 minutes (23% of score). This practice set contains 18 questions so you can review each answer with explanation after — the time window (40 minutes) is identical to the real exam.
+
 ## Instructions
 
 **Time: 40 minutes** (8 minutes reading time is included in this limit)

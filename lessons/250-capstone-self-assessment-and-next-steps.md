@@ -118,49 +118,51 @@ Rate yourself honestly on each domain using this scale:
 
 ### Score your three mock exams (or your best estimate)
 
-| Exam | Section 1 (Reading + Listening) /36 | Section 2 (FRQs) /20 | Total /56 |
-|---|---|---|---|
-| Mock Exam 1 (Lesson 245) | | | |
-| Mock Exam 2 (Lesson 246) | | | |
-| Mock Exam 3 (Lesson 247) | | | |
-| **Average** | | | |
+| Exam | Section 1A Reading /30 | Section 1B Listening /35 | Section 2 FRQs /20 | Total /85 |
+|---|---|---|---|---|
+| Mock Exam 1 (Lesson 245) | | | | |
+| Mock Exam 2 (Lesson 246) | | | | |
+| Mock Exam 3 (Lesson 247) | | | | |
+| **Average** | | | | |
+
+*Section 1A: 30 questions × 1 pt each. Section 1B: 35 questions × 1 pt each. Section 2: 4 FRQ tasks × 5 pts each = 20 pts.*
 
 ### Convert to AP scale
 
 The AP Spanish exam is scored 1–5. The conversion is approximate and varies
 by year. These ranges reflect typical thresholds:
 
-| Total /56 | Estimated AP Score |
+| Total /85 | Estimated AP Score |
 |---|---|
-| 48–56 | 5 — Extremely qualified |
-| 40–47 | 4 — Well qualified |
-| 30–39 | 3 — Qualified |
-| 21–29 | 2 — Possibly qualified |
-| 0–20 | 1 — No recommendation |
+| 73–85 | 5 — Extremely qualified |
+| 60–72 | 4 — Well qualified |
+| 45–59 | 3 — Qualified |
+| 30–44 | 2 — Possibly qualified |
+| Below 30 | 1 — No recommendation |
 
 **Your estimated AP score:** \_\_\_
 
 ### Readiness diagnosis
 
-**If your average is 48–56 (estimated 5):**
+**If your average is 73–85 (estimated 5):**
 You are performing at the highest level of the exam. Your priority before exam
 day: maintain consistency. Do not try to learn new material. Review your error
 log from the three mock exams and identify the 2–3 questions you still get
 wrong consistently. Focus on those specific patterns only.
 
-**If your average is 40–47 (estimated 4):**
+**If your average is 60–72 (estimated 4):**
 You are solidly prepared. Somewhere in your performance, there is a ceiling
 — one task type or source type that consistently pulls your score down. Use
 your self-assessment above to identify it. One week of targeted practice on
 that specific area can convert a 4 to a 5.
 
-**If your average is 30–39 (estimated 3):**
+**If your average is 45–59 (estimated 3):**
 You are qualified and will pass, but there is meaningful room to improve.
 Identify the two sections with the most errors and return to those lessons
 (241–242 for MC, 243–244 for FRQ components) for a full re-practice. With
 2–3 weeks of targeted work, movement to a 4 is realistic.
 
-**If your average is below 30:**
+**If your average is below 45:**
 Return to Tier 4d (lessons 211–240) before attempting the exam again. The issue
 is likely not exam strategy — it is foundational skill gaps in reading or
 listening comprehension that additional mock exams will not resolve. Rebuild

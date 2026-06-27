@@ -17,7 +17,7 @@ before the full mock exams.
 
 The AP FRQ section has four tasks:
 1. **Email reply** — 15 minutes — formal letter in response to a prompt
-2. **Argumentative essay** — 40 minutes — essay using 3 sources (2 print, 1 audio)
+2. **Argumentative essay** — 55 minutes total (15 min source review including audio, which plays twice + 40 min writing) — essay using 3 sources (2 print, 1 audio)
 3. **Simulated conversation** — 20 seconds per response, 5 turns — interpersonal speaking
 4. **Cultural comparison** — 2 minutes — presentational speaking
 
@@ -27,16 +27,21 @@ This lesson covers tasks 1 and 2 (the two written FRQs). Tasks 3 and 4 are in Le
 
 ## Task 1: Email Reply (15 minutes)
 
-### Scoring rubric (0–5)
+### Scoring rubric (0–5) — Official AP 2025
 
-| Score | Description |
-|---|---|
-| 5 | Responds fully to all explicit and implicit questions. Formal register consistent throughout. Wide vocabulary range. Minor errors do not impede communication. |
-| 4 | Addresses most of the prompt. Mostly consistent formal register. Adequate vocabulary. Some errors but communication is clear. |
-| 3 | Addresses some of the prompt. Register inconsistencies. Limited vocabulary. Errors sometimes impede communication. |
-| 2 | Partially addresses the prompt. Frequent register errors. Very limited vocabulary. |
-| 1 | Minimal response. Major comprehension or production issues. |
-| 0 | No response or response in English. |
+*Score awarded by preponderance of evidence — response does not need to meet every criterion in a column.*
+
+| Criterion | 1 — Poor | 2 — Weak | 3 — Fair | 4 — Good | 5 — Strong |
+|---|---|---|---|---|---|
+| **Task appropriateness** | Unsuccessfully attempts to maintain exchange; response inappropriate | Partially maintains exchange; minimally appropriate | Maintains exchange; somewhat appropriate but basic | Maintains exchange; generally appropriate | Maintains exchange; clearly appropriate |
+| **Required information** | Provides little required information (responses to questions, request for details) | Provides some | Provides most | Provides most with some elaboration | Provides all with frequent elaboration |
+| **Comprehensibility** | Barely understandable; frequent/significant errors impede comprehensibility | Partially understandable; errors force interpretation and cause confusion | Generally understandable; errors may impede | Fully understandable; some errors do not impede | Fully understandable with ease and clarity; occasional errors do not impede |
+| **Vocabulary** | Very few vocabulary resources | Limited vocabulary and idiomatic language | Appropriate but basic | Varied and generally appropriate | Varied and appropriate |
+| **Grammar, syntax, usage** | Little or no control | Limited control | Some control | General control | Accuracy and variety; few errors |
+| **Register and conventions** | Minimal/no attention to register; no conventions for formal correspondence (greeting, closing) | Generally inappropriate register; some conventions with inaccuracies | May be inappropriate with several shifts; partial control of conventions, may lack cultural appropriateness | Generally consistent except occasional shifts; basic control of formal correspondence conventions (greeting, closing) | Mostly consistent; control of cultural conventions for formal correspondence, despite occasional errors |
+| **Sentence complexity** | Very simple sentences or fragments | Simple sentences and phrases | Simple and a few compound sentences | Simple, compound, and a few complex sentences | Variety of simple and compound sentences, and some complex sentences |
+
+**Score 0 — Unacceptable:** Mere restatement of stimulus language / Completely irrelevant / "I don't know" in any language / Not in Spanish. **NR:** No response; pages are blank.
 
 ---
 
@@ -120,24 +125,35 @@ After writing your response, check:
 
 ---
 
-## Task 2: Argumentative Essay (40 minutes)
+## Task 2: Argumentative Essay (55 minutes: 15 min source review + 40 min writing)
 
-### Scoring rubric (0–5)
+### Scoring rubric (0–5) — Official AP 2025
 
-| Score | Description |
-|---|---|
-| 5 | Clear thesis with strong support. Sources cited and integrated effectively (all 3). Ideas well organized. Wide vocabulary. Sophisticated structures. Minor errors only. |
-| 4 | Clear thesis. Most sources cited. Good organization. Some sophisticated structures. Limited errors. |
-| 3 | Thesis present but underdeveloped. Not all sources cited or poorly integrated. Adequate organization. Some errors affect clarity. |
-| 2 | Thesis weak or absent. Sources mentioned but not synthesized. Poor organization. Errors frequently impede clarity. |
-| 1 | Minimal development. Very few source references. Disorganized. Major communication errors. |
-| 0 | No response or response not in Spanish. |
+*Score awarded by preponderance of evidence — response does not need to meet every criterion in a column.*
+
+| Criterion | 1 — Poor | 2 — Weak | 3 — Fair | 4 — Good | 5 — Strong |
+|---|---|---|---|---|---|
+| **Topic treatment** | Almost no treatment of topic | Unsuitable treatment | Suitable treatment | Generally effective treatment | Effective treatment |
+| **Source comprehension** | Poor comprehension; frequent/significant inaccuracies | Low degree of comprehension; limited or inaccurate | Moderate degree; some inaccuracies | Comprehension of viewpoints; may include a few inaccuracies | High degree of comprehension; very few minor inaccuracies |
+| **Source use** | Mostly repeats statements from sources or refers to none | Summarizes 1–2 sources; may not support an argument | Summarizes at least 2 sources in support of an argument | **Summarizes, with limited integration, all 3 sources in support of an argument** | **Integrates content from all 3 sources in support of an argument** |
+| **Own argument** | Minimally suggests own position; undeveloped or incoherent | Presents/suggests own position; somewhat incoherent | Presents and defends own position; some coherence | Presents and defends own position with clarity; coherent | Presents and defends with high degree of clarity; coherent and detailed |
+| **Organization** | Little/no organization; no transitional elements | Limited; ineffective use of transitionals | Some organization; limited use of transitionals | Organized essay; some effective use of transitionals | Organized essay; effective use of transitional elements or cohesive devices |
+| **Comprehensibility** | Barely understandable; significant errors impede | Partially understandable; errors cause confusion | Generally understandable; errors may impede | Fully understandable; some errors do not impede | Fully understandable with ease and clarity; occasional errors do not impede |
+| **Vocabulary** | Very few vocabulary resources | Limited vocabulary and idiomatic language | Appropriate but basic | Varied and generally appropriate | Varied and appropriate |
+| **Grammar, syntax, usage** | Little or no control | Limited control | Some control | General control | Accuracy and variety; few errors |
+| **Sentence complexity** | Very simple sentences or fragments | Strings of simple sentences | Strings of mostly simple, a few compound | Mostly paragraph-length with simple, compound, a few complex | Paragraph-length with variety of simple, compound, and some complex sentences |
+
+**Score 0 — Unacceptable:** Mere restatement of prompt language / Completely irrelevant / "I don't know" in any language / Not in Spanish. **NR:** No response; pages are blank.
+
+**Critical 4-vs-5 distinction on sources:** Score 4 = *summarizes with limited integration* all three sources. Score 5 = *integrates* all three — sources actively support your argument rather than being described separately.
+
+**Citation format flexibility (official College Board):** No single format is required. Acceptable: direct quotes in quotation marks; paraphrase indicating "according to Source 1" or "according to the audio"; source in parentheses "(Source 2)"; author's name "(Dra. Veas)"; etc.
 
 ---
 
 ### Sources
 
-**Instrucciones:** Lee las fuentes 1 y 2. Luego escucha la fuente 3 (lee el guion en voz alta una vez). Escribe un ensayo argumentativo que presente un argumento propio y use las tres fuentes como evidencia. Cita las fuentes apropiadamente. Tiempo: 40 minutos.
+**Instrucciones:** Lee las fuentes 1 y 2. Luego escucha la fuente 3 (lee el guion en voz alta **dos veces**, simulando que el audio se repite como en el examen real). Tienes **55 minutos en total**: 15 minutos para revisar las tres fuentes (incluyendo el audio) y 40 minutos para escribir el ensayo. Escribe un ensayo argumentativo que presente un argumento propio y use las tres fuentes como evidencia. Cita las fuentes apropiadamente.
 
 **Tema del ensayo:** ¿Debe regularse el uso de la inteligencia artificial en los sistemas educativos latinoamericanos?
 

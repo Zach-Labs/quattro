@@ -9,15 +9,17 @@
 
 Simulate AP Spanish Language and Culture Section 1 Part B (Interpretive
 Listening) under timed conditions: complete three simulated audio sources
-with eighteen multiple-choice questions in 35 minutes (including pre-listening
+with eighteen multiple-choice questions in 55 minutes (including pre-listening
 time); apply prediction, note-taking, and elimination strategies; check
 answers against the full key; and combine this score with Lesson 241 to
 estimate your overall Section 1 score.
 
+**Real AP exam Section 1B:** 35 questions across 5–6 audio sources, approximately 55 minutes (27% of score). This practice set contains 18 questions — the time window (55 minutes) is identical to the real exam, giving you extra time to review answers in detail.
+
 ## Instructions
 
-**Time: 35 minutes** (includes approximately 60–90 seconds of pre-listening
-time per source)
+**Time: 55 minutes** (includes approximately 60–90 seconds of pre-listening
+time per source — matches real AP Section 1B time window)
 
 Read each source description and question stems before listening. Apply the
 prediction strategy from Lesson 231. Listen to (or read aloud) each audio
