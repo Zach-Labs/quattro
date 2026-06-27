@@ -78,7 +78,7 @@ When everything is `[x]`, the loop stops.
 - [x] 063 — preterite-regular-ar-verbs
 - [x] 064 — preterite-regular-er-ir-verbs
 - [x] 065 — preterite-spelling-changes-c-g-z
-- [ ] 066 — preterite-irregular-verbs-tener-estar-poder
+- [x] 066 — preterite-irregular-verbs-tener-estar-poder
 - [ ] 067 — preterite-irregular-verbs-ir-ser-dar
 - [ ] 068 — preterite-stem-changing-ir-verbs
 - [ ] 069 — imperfect-tense-regular
