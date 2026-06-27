@@ -110,7 +110,7 @@ When everything is `[x]`, the loop stops.
 - [x] 095 — health-and-doctor-vocabulary
 - [x] 096 — emotions-and-feelings-vocabulary
 - [x] 097 — money-banking-shopping-vocabulary
-- [ ] 098 — work-and-professions-vocabulary
+- [x] 098 — work-and-professions-vocabulary
 - [ ] 099 — sports-and-hobbies-vocabulary
 - [ ] 100 — review-building-mini-test
 
