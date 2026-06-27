@@ -269,7 +269,7 @@ When everything is `[x]`, the loop stops.
 - [x] 237 — interpretive-listening-accent-variation-southern-cone
 - [x] 238 — interpretive-combined-print-and-audio-practice-1
 - [x] 239 — interpretive-combined-print-and-audio-practice-2
-- [ ] 240 — interpretive-combined-print-and-audio-practice-3
+- [x] 240 — interpretive-combined-print-and-audio-practice-3
 
 ### 4e — Full mock exams (241–250)
 
