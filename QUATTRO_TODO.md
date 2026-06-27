@@ -215,7 +215,7 @@ When everything is `[x]`, the loop stops.
 - [x] 189 — cultural-comparison-puerto-rico-language-and-identity
 - [x] 190 — cultural-comparison-dominican-republic-baseball-and-diaspora
 - [x] 191 — cultural-comparison-guatemala-mayan-heritage
-- [ ] 192 — cultural-comparison-ecuador-galapagos-and-biodiversity
+- [x] 192 — cultural-comparison-ecuador-galapagos-and-biodiversity
 - [ ] 193 — cultural-comparison-venezuela-music-and-migration
 - [ ] 194 — cultural-comparison-honduras-and-central-american-identity
 - [ ] 195 — cultural-comparison-uruguay-progressive-politics
