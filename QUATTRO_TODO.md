@@ -23,7 +23,7 @@ When everything is `[x]`, the loop stops.
 - [x] 011 — subject-pronouns-yo-tu-el-ella
 - [x] 012 — ser-present-tense-conjugation
 - [x] 013 — estar-present-tense-conjugation
-- [ ] 014 — ser-vs-estar-identity-vs-state
+- [x] 014 — ser-vs-estar-identity-vs-state
 - [ ] 015 — definite-and-indefinite-articles
 - [ ] 016 — gender-of-nouns
 - [ ] 017 — plurals-of-nouns
