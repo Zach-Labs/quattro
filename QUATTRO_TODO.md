@@ -242,7 +242,7 @@ When everything is `[x]`, the loop stops.
 - [x] 213 — handling-the-clarifying-question-in-email-reply
 - [x] 214 — formal-register-cues-and-vocabulary
 - [x] 215 — conversation-practice-scenario-1-doctor-appointment
-- [ ] 216 — conversation-practice-scenario-2-job-interview
+- [x] 216 — conversation-practice-scenario-2-job-interview
 - [ ] 217 — conversation-practice-scenario-3-academic-advisor
 - [ ] 218 — conversation-practice-scenario-4-host-family
 - [ ] 219 — conversation-practice-scenario-5-travel-agent
