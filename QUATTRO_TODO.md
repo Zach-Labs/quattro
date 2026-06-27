@@ -42,7 +42,7 @@ When everything is `[x]`, the loop stops.
 - [x] 030 — question-words-que-quien-cuando-donde
 - [x] 031 — yes-no-questions-and-tag-questions
 - [x] 032 — negation-no-nunca-nadie-nada
-- [ ] 033 — common-prepositions-en-de-a-con-sin
+- [x] 033 — common-prepositions-en-de-a-con-sin
 - [ ] 034 — possessive-adjectives-mi-tu-su
 - [ ] 035 — demonstratives-este-ese-aquel
 - [ ] 036 — gustar-and-similar-verbs
