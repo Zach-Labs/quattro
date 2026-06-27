@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { lessons, getLessonByNumber } from './data/lessons'
+import { readingSet, listeningSet } from './data/mcqSets'
 import { LessonIndex } from './components/LessonIndex'
 import { LessonReader } from './components/LessonReader'
+import { MCQPractice } from './components/MCQPractice'
 
 const EXAM_DATE = new Date('2027-05-11T08:00:00')
 const TARGET_SCORE = 4
@@ -10,6 +12,8 @@ type View =
   | { kind: 'home' }
   | { kind: 'lesson-index' }
   | { kind: 'lesson'; number: number }
+  | { kind: 'mcq-reading' }
+  | { kind: 'mcq-listening' }
 
 function useCountdown(target: Date) {
   const [now, setNow] = useState(() => new Date())
@@ -35,16 +39,16 @@ const practiceModules = [
   {
     id: 'reading',
     title: 'Interpretive Reading',
-    subtitle: 'Print MCQs · 30 questions · 40 min',
-    status: 'coming soon',
-    view: null,
+    subtitle: `${readingSet.questions.length} questions · 40 min`,
+    status: 'ready',
+    view: { kind: 'mcq-reading' } as View,
   },
   {
     id: 'listening',
     title: 'Interpretive Listening',
-    subtitle: 'Audio MCQs · 35 questions · 55 min',
-    status: 'coming soon',
-    view: null,
+    subtitle: `${listeningSet.questions.length} questions · 55 min`,
+    status: 'ready',
+    view: { kind: 'mcq-listening' } as View,
   },
   {
     id: 'email',
@@ -170,6 +174,26 @@ function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
 
 export default function App() {
   const [view, setView] = useState<View>({ kind: 'home' })
+
+  if (view.kind === 'mcq-reading') {
+    return (
+      <MCQPractice
+        set={readingSet}
+        onBack={() => setView({ kind: 'home' })}
+        onComplete={() => setView({ kind: 'home' })}
+      />
+    )
+  }
+
+  if (view.kind === 'mcq-listening') {
+    return (
+      <MCQPractice
+        set={listeningSet}
+        onBack={() => setView({ kind: 'home' })}
+        onComplete={() => setView({ kind: 'home' })}
+      />
+    )
+  }
 
   if (view.kind === 'lesson-index') {
     return (
