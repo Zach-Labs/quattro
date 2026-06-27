@@ -56,7 +56,7 @@ When everything is `[x]`, the loop stops.
 - [x] 044 — school-and-classroom-vocabulary
 - [x] 045 — common-verbs-100-most-frequent
 - [x] 046 — high-frequency-adjectives
-- [ ] 047 — high-frequency-adverbs
+- [x] 047 — high-frequency-adverbs
 - [ ] 048 — connectors-y-pero-porque-tambien
 - [ ] 049 — formal-vs-informal-tu-and-usted
 - [ ] 050 — review-foundations-mini-test
