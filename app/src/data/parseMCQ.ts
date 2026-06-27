@@ -11,12 +11,22 @@ export interface MCQQuestion {
   explanation: string
 }
 
+export interface AudioSource {
+  sourceNumber: number
+  title: string
+  description: string
+  script: string
+  questionStart: number
+  questionEnd: number
+}
+
 export interface MCQSet {
   lessonNumber: number
   title: string
   section: '1A' | '1B'
   timeLimitSeconds: number
   questions: MCQQuestion[]
+  audioSources?: AudioSource[]
 }
 
 function parseAnswerKey(raw: string): Map<number, { answer: string; explanation: string }> {

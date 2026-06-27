@@ -257,6 +257,7 @@ export default function App() {
         vocabItems={vocabItems}
         pendingCount={progress.dailyStreak.pendingCount}
         totalCompleted={progress.dailyStreak.totalCompleted}
+        onExit={() => setView({ kind: 'home' })}
         onComplete={(vocabResults) => {
           let updated = loadProgress()
           vocabResults.forEach(({ word, known }) => {

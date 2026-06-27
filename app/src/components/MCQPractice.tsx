@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { MCQSet, MCQQuestion } from '../data/parseMCQ'
+import type { MCQSet, MCQQuestion, AudioSource } from '../data/parseMCQ'
 import { sortAdaptive, type QuestionHistory } from '../data/progress'
 
 export interface QuestionResult {
@@ -33,16 +33,73 @@ function useTimer(initialSeconds: number, running: boolean) {
   return { remaining, formatted: `${mm}:${ss}` }
 }
 
+function AudioPanel({ source }: { source: AudioSource }) {
+  const [expanded, setExpanded] = useState(false)
+  const [speaking, setSpeaking] = useState(false)
+
+  function speak() {
+    if (!('speechSynthesis' in window)) return
+    if (speaking) {
+      window.speechSynthesis.cancel()
+      setSpeaking(false)
+      return
+    }
+    const utt = new SpeechSynthesisUtterance(source.script)
+    utt.lang = 'es-MX'
+    utt.rate = 0.9
+    utt.onend = () => setSpeaking(false)
+    utt.onerror = () => setSpeaking(false)
+    window.speechSynthesis.speak(utt)
+    setSpeaking(true)
+  }
+
+  useEffect(() => {
+    return () => { window.speechSynthesis?.cancel() }
+  }, [source])
+
+  return (
+    <div className="mb-6 rounded-xl border border-zinc-700 bg-zinc-900/60">
+      <div className="px-4 py-3 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-brand-300 uppercase tracking-wider">{source.title}</p>
+          <p className="text-xs text-zinc-500 mt-0.5 truncate">{source.description}</p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={speak}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              speaking
+                ? 'bg-brand-700 text-white'
+                : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300'
+            }`}
+          >
+            {speaking ? '⏹ Stop' : '▶ Play'}
+          </button>
+          <button
+            onClick={() => setExpanded((v) => !v)}
+            className="px-3 py-1.5 rounded-lg text-xs text-zinc-500 hover:text-zinc-300 bg-zinc-800 hover:bg-zinc-700 transition"
+          >
+            {expanded ? 'Hide transcript' : 'Show transcript'}
+          </button>
+        </div>
+      </div>
+      {expanded && (
+        <div className="border-t border-zinc-700 px-4 py-4">
+          <pre className="text-xs text-zinc-400 whitespace-pre-wrap leading-relaxed font-sans">{source.script}</pre>
+        </div>
+      )}
+    </div>
+  )
+}
+
 type Phase = 'intro' | 'active' | 'review'
 
 export function MCQPractice({ set, questionHistory, onBack, onComplete }: Props) {
-  // Sort questions adaptively once at mount — wrong/overdue questions first
   const [questions] = useState<MCQQuestion[]>(() =>
     sortAdaptive(set.questions, set.section, questionHistory),
   )
   const [phase, setPhase] = useState<Phase>('intro')
   const [current, setCurrent] = useState(0)
-  // Keyed by question number (not array index)
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [flagged, setFlagged] = useState<Set<number>>(new Set())
   const { remaining, formatted } = useTimer(set.timeLimitSeconds, phase === 'active')
@@ -79,6 +136,12 @@ export function MCQPractice({ set, questionHistory, onBack, onComplete }: Props)
     setPhase('review')
   }
 
+  function getAudioSource(questionNumber: number): AudioSource | undefined {
+    return set.audioSources?.find(
+      (s) => questionNumber >= s.questionStart && questionNumber <= s.questionEnd,
+    )
+  }
+
   const answered = Object.keys(answers).length
 
   // ─── Intro ────────────────────────────────────────────────────────────────
@@ -102,6 +165,12 @@ export function MCQPractice({ set, questionHistory, onBack, onComplete }: Props)
           {dueCount > 0 && (
             <div className="mb-6 rounded-xl border border-amber-800/50 bg-amber-950/20 px-5 py-3 text-sm text-amber-300">
               {dueCount} previously missed question{dueCount > 1 ? 's' : ''} prioritized first
+            </div>
+          )}
+          {set.section === '1B' && (
+            <div className="mb-6 rounded-xl border border-brand-800/50 bg-brand-950/20 px-5 py-3 text-sm text-brand-300 text-left">
+              <p className="font-semibold mb-1">Listening section</p>
+              <p>Each group of questions has an audio passage. Use the <strong>▶ Play</strong> button to hear the passage, or <strong>Show transcript</strong> to read along.</p>
             </div>
           )}
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 text-left text-sm text-zinc-400 mb-8 space-y-2">
@@ -132,7 +201,6 @@ export function MCQPractice({ set, questionHistory, onBack, onComplete }: Props)
   // ─── Review ───────────────────────────────────────────────────────────────
   if (phase === 'review') {
     const score = questions.filter((question) => answers[question.number] === question.answer).length
-    // Sort review: wrong first, then correct
     const reviewOrder = [...questions].sort((a, b) => {
       const aRight = answers[a.number] === a.answer
       const bRight = answers[b.number] === b.answer
@@ -161,11 +229,15 @@ export function MCQPractice({ set, questionHistory, onBack, onComplete }: Props)
             const correct = question.answer
             const isRight = selected === correct
             const rec = questionHistory[`${set.section}-${question.number}`]
+            const audioSrc = getAudioSource(question.number)
             return (
               <div
                 key={question.number}
                 className={`rounded-xl border p-5 ${isRight ? 'border-green-800/50 bg-green-950/20' : 'border-red-800/50 bg-red-950/20'}`}
               >
+                {audioSrc && (
+                  <p className="text-xs text-zinc-600 mb-2">{audioSrc.title}</p>
+                )}
                 <div className="flex items-start gap-2 mb-3">
                   <span className={`text-xs mt-0.5 font-bold ${isRight ? 'text-green-400' : 'text-red-400'}`}>
                     {isRight ? '✓' : '✗'}
@@ -218,6 +290,7 @@ export function MCQPractice({ set, questionHistory, onBack, onComplete }: Props)
 
   const timeIsLow = remaining < 300
   const rec = questionHistory[`${set.section}-${q.number}`]
+  const audioSource = getAudioSource(q.number)
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
@@ -250,6 +323,8 @@ export function MCQPractice({ set, questionHistory, onBack, onComplete }: Props)
       </div>
 
       <div className="flex-1 mx-auto max-w-2xl w-full px-6 py-10">
+        {audioSource && <AudioPanel source={audioSource} />}
+
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-xs text-zinc-600 font-mono">
