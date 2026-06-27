@@ -99,7 +99,7 @@ When everything is `[x]`, the loop stops.
 - [x] 084 — adverbs-with-mente
 - [x] 085 — demonstrative-pronouns-with-accent
 - [x] 086 — possessive-pronouns-mio-tuyo
-- [ ] 087 — neuter-lo-and-lo-que
+- [x] 087 — neuter-lo-and-lo-que
 - [ ] 088 — informal-commands-affirmative
 - [ ] 089 — informal-commands-negative
 - [ ] 090 — formal-commands-usted-ustedes
