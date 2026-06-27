@@ -119,7 +119,7 @@ When everything is `[x]`, the loop stops.
 - [x] 101 — present-subjunctive-formation-regular
 - [x] 102 — present-subjunctive-irregular-verbs
 - [x] 103 — subjunctive-weirdo-triggers-overview
-- [ ] 104 — subjunctive-after-querer-and-volition
+- [x] 104 — subjunctive-after-querer-and-volition
 - [ ] 105 — subjunctive-after-emotion-verbs
 - [ ] 106 — subjunctive-after-impersonal-expressions
 - [ ] 107 — subjunctive-after-doubt-and-denial
