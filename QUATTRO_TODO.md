@@ -165,7 +165,7 @@ When everything is `[x]`, the loop stops.
 - [x] 147 — discourse-markers-pues-bueno-o-sea
 - [x] 148 — circumlocution-strategies-when-vocab-fails
 - [x] 149 — common-error-patterns-self-correction-checklist
-- [ ] 150 — review-intermediate-mini-test
+- [x] 150 — review-intermediate-mini-test
 
 ## Tier 4 — AP-tailored (B1 → exam-ready) · Lessons 151–250
 
