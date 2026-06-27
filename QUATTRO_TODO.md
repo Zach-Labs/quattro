@@ -265,7 +265,7 @@ When everything is `[x]`, the loop stops.
 - [x] 233 — interpretive-listening-interview-practice
 - [x] 234 — interpretive-listening-announcement-practice
 - [x] 235 — interpretive-listening-accent-variation-spain
-- [ ] 236 — interpretive-listening-accent-variation-caribbean
+- [x] 236 — interpretive-listening-accent-variation-caribbean
 - [ ] 237 — interpretive-listening-accent-variation-southern-cone
 - [ ] 238 — interpretive-combined-print-and-audio-practice-1
 - [ ] 239 — interpretive-combined-print-and-audio-practice-2
