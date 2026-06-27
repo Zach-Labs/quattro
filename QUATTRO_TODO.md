@@ -59,7 +59,7 @@ When everything is `[x]`, the loop stops.
 - [x] 047 — high-frequency-adverbs
 - [x] 048 — connectors-y-pero-porque-tambien
 - [x] 049 — formal-vs-informal-tu-and-usted
-- [ ] 050 — review-foundations-mini-test
+- [x] 050 — review-foundations-mini-test
 
 ## Tier 2 — Building (A1 → A2) · Lessons 051–100
 
