@@ -144,7 +144,7 @@ When everything is `[x]`, the loop stops.
 - [x] 126 — impersonal-se-construction
 - [x] 127 — accidental-se-for-unplanned-events
 - [x] 128 — relative-pronouns-que-quien
-- [ ] 129 — relative-pronouns-el-que-el-cual
+- [x] 129 — relative-pronouns-el-que-el-cual
 - [ ] 130 — cuyo-and-relative-possessive
 - [ ] 131 — relative-adverbs-donde-cuando-como
 - [ ] 132 — connectors-for-essays-additive
