@@ -31,6 +31,12 @@ export interface DailyStreak {
   pendingCount: number           // lessons currently owed
   lastCompleted: string | null   // YYYY-MM-DD — last date pendingCount reached 0
   totalCompleted: number         // lifetime daily lessons done
+  bankedSessions: number         // pre-completed sessions that offset future missed days
+}
+
+export interface LessonCompletion {
+  done: boolean
+  scrollPct: number // 0–100
 }
 
 export interface VocabEntry {
@@ -62,6 +68,7 @@ export interface ProgressData {
   autoRating: { reading: 1 | 2 | 3 | 4 | null; listening: 1 | 2 | 3 | 4 | null }
   dailyStreak: DailyStreak
   vocabWeaknesses: VocabEntry[]
+  lessonCompletion: Record<number, LessonCompletion>
 }
 
 const defaultExam = (): MockExamScores => ({
@@ -83,8 +90,10 @@ const defaultProgress = (): ProgressData => ({
     pendingCount: 0,
     lastCompleted: null,
     totalCompleted: 0,
+    bankedSessions: 0,
   },
   vocabWeaknesses: [],
+  lessonCompletion: {},
 })
 
 export function loadProgress(): ProgressData {
@@ -217,11 +226,21 @@ export function syncDailyStreak(data: ProgressData): ProgressData {
     ? daysBetween(dailyStreak.lastAccrualDate, today)
     : 1 // first-ever open: owe today's lesson
 
-  const newPending = Math.min(7, dailyStreak.pendingCount + Math.max(0, daysDiff))
+  const newDebt = Math.max(0, daysDiff)
+  const banked = dailyStreak.bankedSessions ?? 0
+  const covered = Math.min(banked, newDebt)
+  const actualDebt = newDebt - covered
+  const newPending = Math.min(7, dailyStreak.pendingCount + actualDebt)
+  const newBanked = banked - covered
 
   return {
     ...data,
-    dailyStreak: { ...dailyStreak, pendingCount: newPending, lastAccrualDate: today },
+    dailyStreak: {
+      ...dailyStreak,
+      pendingCount: newPending,
+      lastAccrualDate: today,
+      bankedSessions: newBanked,
+    },
   }
 }
 
@@ -236,6 +255,52 @@ export function completeDailyLesson(data: ProgressData): ProgressData {
       pendingCount: newPending,
       lastCompleted: today,
       totalCompleted: data.dailyStreak.totalCompleted + 1,
+    },
+  }
+}
+
+// Bank a future session (does not affect pendingCount; offsets next missed day)
+export function bankDailySession(data: ProgressData): ProgressData {
+  return {
+    ...data,
+    dailyStreak: {
+      ...data.dailyStreak,
+      bankedSessions: (data.dailyStreak.bankedSessions ?? 0) + 1,
+      totalCompleted: data.dailyStreak.totalCompleted + 1,
+    },
+  }
+}
+
+// Run a review session: bumps totalCompleted (for tier) but doesn't touch pending
+export function reviewDailySession(data: ProgressData): ProgressData {
+  return {
+    ...data,
+    dailyStreak: {
+      ...data.dailyStreak,
+      totalCompleted: data.dailyStreak.totalCompleted + 1,
+    },
+  }
+}
+
+// ─── Lesson completion ────────────────────────────────────────────────────────
+
+export function markLessonDone(data: ProgressData, lessonNumber: number): ProgressData {
+  return {
+    ...data,
+    lessonCompletion: {
+      ...data.lessonCompletion,
+      [lessonNumber]: { done: true, scrollPct: 100 },
+    },
+  }
+}
+
+export function updateLessonScroll(data: ProgressData, lessonNumber: number, pct: number): ProgressData {
+  if (data.lessonCompletion[lessonNumber]?.done) return data
+  return {
+    ...data,
+    lessonCompletion: {
+      ...data.lessonCompletion,
+      [lessonNumber]: { done: false, scrollPct: Math.round(pct) },
     },
   }
 }

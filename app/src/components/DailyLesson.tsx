@@ -28,13 +28,14 @@ interface Props {
   vocabItems: VocabEntry[]
   pendingCount: number
   totalCompleted: number
+  modeLabel?: string  // shown in intro when mode != gate
   onComplete: (vocabResults: { word: string; known: boolean }[]) => void
   onExit: () => void
 }
 
 type Phase = 'intro' | 'question' | 'vocab' | 'summary'
 
-export function DailyLesson({ questions, vocabItems, pendingCount, totalCompleted, onComplete, onExit }: Props) {
+export function DailyLesson({ questions, vocabItems, pendingCount, totalCompleted, modeLabel, onComplete, onExit }: Props) {
   // Shuffle all questions once on mount so answer positions are randomized
   const shuffled = useMemo(() => questions.map(shuffleQuestion), [questions])
 
@@ -72,7 +73,10 @@ export function DailyLesson({ questions, vocabItems, pendingCount, totalComplete
             {shuffled.length} question{shuffled.length !== 1 ? 's' : ''}
             {vocabItems.length > 0 ? ` + ${vocabItems.length} vocab` : ''} · no timer · instant feedback
           </p>
-          <p className="text-xs text-zinc-600 mb-6">Level: {tierLabel}</p>
+          <p className="text-xs text-zinc-600 mb-2">Level: {tierLabel}</p>
+          {modeLabel && (
+            <p className="text-xs text-brand-400/70 mb-6">{modeLabel}</p>
+          )}
           {pendingCount > 1 && (
             <p className="text-xs text-amber-400/70 mb-4">
               This counts as 1 of {pendingCount} owed sessions
