@@ -124,7 +124,7 @@ When everything is `[x]`, the loop stops.
 - [x] 106 — subjunctive-after-impersonal-expressions
 - [x] 107 — subjunctive-after-doubt-and-denial
 - [x] 108 — subjunctive-after-ojala-and-quizas
-- [ ] 109 — subjunctive-in-adjective-clauses
+- [x] 109 — subjunctive-in-adjective-clauses
 - [ ] 110 — subjunctive-in-adverbial-clauses-cuando-aunque
 - [ ] 111 — subjunctive-in-adverbial-clauses-para-que-antes-de-que
 - [ ] 112 — imperfect-subjunctive-formation
