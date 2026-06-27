@@ -244,7 +244,7 @@ When everything is `[x]`, the loop stops.
 - [x] 215 — conversation-practice-scenario-1-doctor-appointment
 - [x] 216 — conversation-practice-scenario-2-job-interview
 - [x] 217 — conversation-practice-scenario-3-academic-advisor
-- [ ] 218 — conversation-practice-scenario-4-host-family
+- [x] 218 — conversation-practice-scenario-4-host-family
 - [ ] 219 — conversation-practice-scenario-5-travel-agent
 - [ ] 220 — email-reply-practice-1
 - [ ] 221 — email-reply-practice-2
