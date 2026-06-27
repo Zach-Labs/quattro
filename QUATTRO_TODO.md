@@ -76,7 +76,7 @@ When everything is `[x]`, the loop stops.
 - [x] 061 — reciprocal-reflexives-nos-vemos
 - [x] 062 — present-progressive-estar-gerundio
 - [x] 063 — preterite-regular-ar-verbs
-- [ ] 064 — preterite-regular-er-ir-verbs
+- [x] 064 — preterite-regular-er-ir-verbs
 - [ ] 065 — preterite-spelling-changes-c-g-z
 - [ ] 066 — preterite-irregular-verbs-tener-estar-poder
 - [ ] 067 — preterite-irregular-verbs-ir-ser-dar
