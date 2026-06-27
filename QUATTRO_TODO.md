@@ -104,7 +104,7 @@ When everything is `[x]`, the loop stops.
 - [x] 089 — informal-commands-negative
 - [x] 090 — formal-commands-usted-ustedes
 - [x] 091 — nosotros-commands-let-us
-- [ ] 092 — placement-of-pronouns-with-commands
+- [x] 092 — placement-of-pronouns-with-commands
 - [ ] 093 — travel-and-transportation-vocabulary
 - [ ] 094 — directions-and-locations
 - [ ] 095 — health-and-doctor-vocabulary
