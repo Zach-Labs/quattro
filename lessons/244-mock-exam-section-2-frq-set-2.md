@@ -25,16 +25,24 @@ rubric; and review model responses for both tasks.
 
 ## Task 3: Simulated Conversation (5 turns × 20 seconds)
 
-### Scoring rubric (0–5)
+### Scoring rubric (0–5) — Official AP 2025
 
-| Score | Description |
-|---|---|
-| 5 | Fully responds to all prompts. Varied vocabulary. Precise pronunciation. Sophisticated grammar. Minimal errors. |
-|4 | Responds to most prompts. Good vocabulary and grammar. Some errors but communication is clear. |
-| 3 | Responds to prompts but with limited development. Adequate vocabulary and grammar. Errors sometimes impede communication. |
-| 2 | Partially responds. Limited vocabulary. Frequent errors that impede communication. |
-| 1 | Minimal response. Very limited communication. |
-| 0 | No response or response in English. |
+*Applied to the series of 5 responses as a whole. Score by preponderance of evidence — response does not need to meet every criterion in a column.*
+
+| Criterion | 1 — Poor | 2 — Weak | 3 — Fair | 4 — Good | 5 — Strong |
+|---|---|---|---|---|---|
+| **Task appropriateness** | Series of responses is inappropriate within context | Minimally appropriate | Somewhat appropriate | Generally appropriate | Clearly appropriate |
+| **Required information** | Provides little required information (responses, opinion support) | Provides some | Provides most | Provides most with some elaboration | Provides all with frequent elaboration |
+| **Comprehensibility** | Barely understandable; significant errors impede | Partially understandable; errors cause confusion | Generally understandable; errors may impede | Fully understandable; some errors do not impede | Fully understandable with ease and clarity; occasional errors do not impede |
+| **Vocabulary** | Very few vocabulary resources | Limited vocabulary and idiomatic language | Appropriate but basic | Varied and generally appropriate | Varied and appropriate |
+| **Grammar, syntax, usage** | Little or no control | Limited control | Some control | General control | Accuracy and variety; few errors |
+| **Register** | Minimal or no attention to register | Generally inappropriate | May be inappropriate with several shifts | Generally consistent except occasional shifts | Mostly consistent |
+| **Pronunciation, intonation, pacing** | Difficult to comprehend; errors impede comprehensibility | Difficult at times; errors impede | Generally comprehensible; errors occasionally impede | Mostly comprehensible; errors do not impede | Comprehensible; errors do not impede |
+| **Clarification / self-correction** | Does not improve comprehensibility (if present) | Usually does not improve | Sometimes improves | Usually improves | Improves comprehensibility |
+
+**Score 0 — Unacceptable:** Mere restatement of prompts / Completely irrelevant / "I don't know" in any language / Responds in English. **NR:** No response although recording equipment is functioning.
+
+**Scoring note (official AP):** A response that meets the majority of the above criteria for **at least 4 of the 5 exchanges** may be sufficient to earn a score of 5. One weak turn does not prevent a score of 5 if the overall series is strong.
 
 ---
 
@@ -122,12 +130,30 @@ Add scores: 13–15 = score 5 equivalent; 10–12 = score 4; 7–9 = score 3.
 
 ## Task 4: Cultural Comparison (2 minutes)
 
-### Scoring rubric (0–5)
+### Scoring rubric (0–5) — Official AP 2025
 
-Same 0–5 rubric as Task 3, with additional weight on:
-- Clear identification of cultural products, practices, or perspectives in BOTH communities
-- Organized, sustained 2-minute response (not just a list)
-- Language that synthesizes and compares, not just describes
+*Applied to the 2-minute presentation as a whole. Score by preponderance of evidence.*
+
+| Criterion | 1 — Poor | 2 — Weak | 3 — Fair | 4 — Good | 5 — Strong |
+|---|---|---|---|---|---|
+| **Task appropriateness** | Response is inappropriate within context | Minimally appropriate | Somewhat appropriate | Generally appropriate | Clearly appropriate |
+| **Required information** | Provides little required information | Provides some | Provides most | Provides most with some elaboration | Provides all with frequent elaboration |
+| **Comprehensibility** | Barely understandable; significant errors impede | Partially understandable; errors cause confusion | Generally understandable; errors may impede | Fully understandable; some errors do not impede | Fully understandable with ease and clarity; occasional errors do not impede |
+| **Vocabulary** | Very few vocabulary resources | Limited vocabulary and idiomatic language | Appropriate but basic | Varied and generally appropriate | Varied and appropriate |
+| **Grammar, syntax, usage** | Little or no control | Limited control | Some control | General control | Accuracy and variety; few errors |
+| **Register** | Minimal or no attention to register | Generally inappropriate | May be inappropriate with several shifts | Generally consistent except occasional shifts | Mostly consistent |
+| **Pronunciation, intonation, pacing** | Difficult to comprehend; errors impede comprehensibility | Difficult at times; errors impede | Generally comprehensible; errors occasionally impede | Mostly comprehensible; errors do not impede | Comprehensible; errors do not impede |
+| **Clarification / self-correction** | Does not improve comprehensibility (if present) | Usually does not improve | Sometimes improves | Usually improves | Improves comprehensibility |
+| **Target-culture comparison** | Does not compare own community with target culture | Compares minimally or inaccurately | Compares in a basic way; may lack cultural accuracy | Compares adequately; generally accurate | Compares clearly and accurately with cultural detail |
+| **Cultural understanding** | Demonstrates little or no understanding of target culture | Demonstrates minimal understanding | Demonstrates moderate understanding | Demonstrates good understanding | Demonstrates thorough understanding |
+
+**Score 0 — Unacceptable:** Mere restatement of prompt / Completely irrelevant / "I don't know" in any language / Responds in English. **NR:** No response although recording equipment is functioning.
+
+**Hard rule (official AP):** A response that does not explicitly compare the candidate's own community with a target-culture community **CANNOT earn a score of 5.** A response with no explicit comparison may still earn a score of 3 (suitable treatment) or 4 (generally effective treatment) if other criteria are met.
+
+**Clarification notes (official AP):**
+- **"Community"** is interpreted broadly — from family unit to town, region, country, or continent. The candidate's own community need not be the United States.
+- **"Target culture"** = any Spanish-speaking community anywhere in the world. Regional specificity (naming a country, city, or practice) is rewarded over vague geographical references like "el mundo hispanohablante" or "toda Latinoamérica."
 
 ---
 

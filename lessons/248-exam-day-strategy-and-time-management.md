@@ -20,9 +20,9 @@ for when you are stuck.
 | Section | Time | Task | Per-question pace |
 |---|---|---|---|
 | 1A Reading | 40 min | 30 MC (30 questions across sources) | ~80 seconds each |
-| 1B Listening | ~35 min | 30 MC (audio controlled) | ~70 seconds each |
+| 1B Listening | ~55 min | 35 MC (audio controlled) | ~94 seconds each |
 | 2A Email | 15 min | 1 written response | 15 min total |
-| 2B Essay | 40 min | 1 argumentative essay | 5 min plan + 30 min write + 5 min review |
+| 2B Essay | 55 min | 1 argumentative essay | 15 min source review (audio plays twice) + 5 min plan + 30 min write + 5 min review |
 | 2C Conversation | ~4 min | 5 turns × 20 seconds | 20 seconds each |
 | 2D Comparison | 2 min | 1 oral presentation | 2 min total |
 
@@ -137,22 +137,27 @@ context you should acknowledge).
 
 ---
 
-## Section 2B — Argumentative Essay: The 40-Minute Protocol
+## Section 2B — Argumentative Essay: The 55-Minute Protocol
 
-**Minutes 0–5: Source processing + outline**
+**Minutes 0–15: Source review (this is the official exam's 15-minute source review window)**
 
-Do NOT start writing yet. For each source:
-- Source 1 (print): identify the main claim and one specific piece of evidence you can quote or paraphrase
-- Source 2 (print or infographic): identify the most compelling data point and what it proves
-- Source 3 (audio): identify the speaker's strongest argument or most quotable moment
+The audio source plays **twice** during this window — once near the beginning and once near the end. Use the time as follows:
+- Minutes 0–5: Read Source 1 (print article). Identify the main claim and one quotable piece of evidence.
+- Minutes 5–10: Read Source 2 (print or infographic). Identify the most compelling data point and what argument it supports.
+- Minutes 10–12: Listen to Source 3 (audio — first play). Note the speaker's main position and strongest argument.
+- Minutes 12–14: Audio plays a second time. Confirm your notes; catch any details you missed.
+- Minute 14–15: Draft a one-sentence thesis on scratch paper. Your thesis must be an arguable position, not a topic description. "La tecnología digital es importante en la educación" is not a thesis. "El Estado debe garantizar el acceso a tecnología digital como derecho fundamental porque su ausencia equivale a exclusión ciudadana" is a thesis.
 
-Write a thesis in one sentence. Your thesis should be an arguable position, not
-a description of the topic. "La tecnología digital es importante en la educación"
-is not a thesis. "El Estado debe garantizar el acceso a tecnología digital como
-derecho fundamental porque su ausencia hoy equivale a exclusión del sistema
-ciudadano completo" is a thesis.
+**Minutes 15–20: Outline (first 5 minutes of the 40-minute writing window)**
 
-**Minutes 5–35: Write**
+Do NOT start writing prose yet. Map each paragraph in one line:
+- Introduction: hook + context + thesis
+- Body 1: claim from Fuente 1 + analysis
+- Body 2: data from Fuente 2 + analysis
+- Body 3: Fuente 3 counterargument + your rebuttal
+- Conclusion: thesis restated + call to action
+
+**Minutes 20–50: Write**
 
 | Paragraph | Content | Target length |
 |---|---|---|
@@ -162,7 +167,7 @@ ciudadano completo" is a thesis.
 | Body 3 | Counterargument from Fuente 3 + your response | 60–80 words |
 | Conclusion | Restate thesis + call to action | 30–40 words |
 
-**Minutes 35–40: Review**
+**Minutes 50–55: Review**
 - [ ] All three sources cited by name or number
 - [ ] Thesis appears in introduction and conclusion
 - [ ] Essay connectors used: *sin embargo, por lo tanto, en cambio, a diferencia de, de igual manera, en conclusión*

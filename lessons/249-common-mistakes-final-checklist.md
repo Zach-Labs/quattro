@@ -356,7 +356,8 @@ precision. AP graders cannot give credit for vague geographical gestures.
 - [ ] Formal opening + formal closing
 
 ### Section 2B (Essay)
-- [ ] 5 minutes on outline and source processing before writing a word
+- [ ] 15 minutes of source review BEFORE writing (audio plays twice — listen both times)
+- [ ] Thesis drafted on scratch paper during source review, before any prose
 - [ ] Thesis: arguable position, not a topic description
 - [ ] Every citation: evidence + analysis sentence connecting to thesis
 - [ ] All three sources cited explicitly
@@ -371,6 +372,7 @@ precision. AP graders cannot give credit for vague geographical gestures.
 ### Section 2D (Cultural Comparison)
 - [ ] Name a specific country/region/practice in the Spanish-speaking world
 - [ ] Use explicit comparison language (*a diferencia de, mientras que, en cambio*)
+- [ ] **Hard rule: no explicit comparison = cannot earn score 5** — comparison language is required, not optional
 - [ ] Analysis: explain WHY the practices differ, not just what each practice is
 
 ---
