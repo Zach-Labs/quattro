@@ -239,7 +239,7 @@ When everything is `[x]`, the loop stops.
 
 - [x] 211 — interpersonal-speaking-task-overview
 - [x] 212 — 20-second-response-structure
-- [ ] 213 — handling-the-clarifying-question-in-email-reply
+- [x] 213 — handling-the-clarifying-question-in-email-reply
 - [ ] 214 — formal-register-cues-and-vocabulary
 - [ ] 215 — conversation-practice-scenario-1-doctor-appointment
 - [ ] 216 — conversation-practice-scenario-2-job-interview
