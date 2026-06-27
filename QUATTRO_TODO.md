@@ -108,7 +108,7 @@ When everything is `[x]`, the loop stops.
 - [x] 093 — travel-and-transportation-vocabulary
 - [x] 094 — directions-and-locations
 - [x] 095 — health-and-doctor-vocabulary
-- [ ] 096 — emotions-and-feelings-vocabulary
+- [x] 096 — emotions-and-feelings-vocabulary
 - [ ] 097 — money-banking-shopping-vocabulary
 - [ ] 098 — work-and-professions-vocabulary
 - [ ] 099 — sports-and-hobbies-vocabulary
