@@ -95,7 +95,7 @@ When everything is `[x]`, the loop stops.
 - [x] 080 — por-vs-para-fixed-expressions
 - [x] 081 — comparatives-mas-menos-tan-tanto
 - [x] 082 — superlatives-el-mas-and-isimo
-- [ ] 083 — irregular-comparatives-mejor-peor
+- [x] 083 — irregular-comparatives-mejor-peor
 - [ ] 084 — adverbs-with-mente
 - [ ] 085 — demonstrative-pronouns-with-accent
 - [ ] 086 — possessive-pronouns-mio-tuyo
