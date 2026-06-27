@@ -238,7 +238,7 @@ When everything is `[x]`, the loop stops.
 ### 4c — Speaking + conversation practice (211–225)
 
 - [x] 211 — interpersonal-speaking-task-overview
-- [ ] 212 — 20-second-response-structure
+- [x] 212 — 20-second-response-structure
 - [ ] 213 — handling-the-clarifying-question-in-email-reply
 - [ ] 214 — formal-register-cues-and-vocabulary
 - [ ] 215 — conversation-practice-scenario-1-doctor-appointment
