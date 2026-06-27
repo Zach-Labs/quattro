@@ -22,7 +22,7 @@ When everything is `[x]`, the loop stops.
 - [x] 010 — dates-and-birthdays
 - [x] 011 — subject-pronouns-yo-tu-el-ella
 - [x] 012 — ser-present-tense-conjugation
-- [ ] 013 — estar-present-tense-conjugation
+- [x] 013 — estar-present-tense-conjugation
 - [ ] 014 — ser-vs-estar-identity-vs-state
 - [ ] 015 — definite-and-indefinite-articles
 - [ ] 016 — gender-of-nouns
