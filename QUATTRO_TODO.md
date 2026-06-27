@@ -36,7 +36,7 @@ When everything is `[x]`, the loop stops.
 - [x] 024 — regular-ar-verbs-present-tense
 - [x] 025 — regular-er-verbs-present-tense
 - [x] 026 — regular-ir-verbs-present-tense
-- [ ] 027 — common-irregular-verbs-tener-venir-decir
+- [x] 027 — common-irregular-verbs-tener-venir-decir
 - [ ] 028 — ir-and-ir-a-infinitive
 - [ ] 029 — hacer-and-weather-expressions
 - [ ] 030 — question-words-que-quien-cuando-donde
