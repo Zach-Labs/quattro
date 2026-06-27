@@ -8,6 +8,18 @@ content.
 The lessons themselves teach the language. THIS document teaches HOW
 to learn the language and pass the exam.
 
+## The actual goal (don't lose sight of this)
+
+- **Target:** AP score of 4. Satisfies SMU's second-language
+  requirement. 5 is aspirational but not necessary.
+- **Exam:** May 11, 2027 (~10.5 months from 2026-06-27 baseline).
+- **Starting point:** Zero Spanish.
+- **Implication for lesson generation:** Bias toward what actually
+  produces a 4. A 4 graders accept errors as long as message is
+  clear, sources are cited, and language is varied. Don't write
+  lessons targeting perfection — write lessons targeting the
+  rubric.
+
 ---
 
 ## Core principle: comprehensible input + spaced retrieval + active output
