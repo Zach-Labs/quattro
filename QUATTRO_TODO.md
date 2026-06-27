@@ -182,7 +182,7 @@ When everything is `[x]`, the loop stops.
 - [x] 159 — theme-families-and-communities-traditions
 - [x] 160 — theme-families-and-communities-essay-prompts
 - [x] 161 — theme-science-and-tech-medicine-and-health
-- [ ] 162 — theme-science-and-tech-environment-and-energy
+- [x] 162 — theme-science-and-tech-environment-and-energy
 - [ ] 163 — theme-science-and-tech-digital-life
 - [ ] 164 — theme-science-and-tech-essay-prompts
 - [ ] 165 — theme-beauty-and-aesthetics-visual-arts
