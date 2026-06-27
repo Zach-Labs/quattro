@@ -191,7 +191,7 @@ When everything is `[x]`, the loop stops.
 - [x] 168 — theme-beauty-and-aesthetics-essay-prompts
 - [x] 169 — theme-global-challenges-economic-issues
 - [x] 170 — theme-global-challenges-environmental-issues
-- [ ] 171 — theme-global-challenges-human-rights-and-migration
+- [x] 171 — theme-global-challenges-human-rights-and-migration
 - [ ] 172 — theme-global-challenges-essay-prompts
 - [ ] 173 — cross-theme-vocabulary-current-events
 - [ ] 174 — cross-theme-vocabulary-academic-discourse
