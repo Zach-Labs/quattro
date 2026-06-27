@@ -199,7 +199,7 @@ When everything is `[x]`, the loop stops.
 - [x] 176 — strong-essay-introductions
 - [x] 177 — strong-essay-thesis-statements
 - [x] 178 — strong-essay-conclusions
-- [ ] 179 — common-essay-pitfalls-and-fixes
+- [x] 179 — common-essay-pitfalls-and-fixes
 - [ ] 180 — full-essay-practice-1
 
 ### 4b — Cultural comparison practice (181–210)
