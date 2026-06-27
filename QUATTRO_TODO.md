@@ -158,7 +158,7 @@ When everything is `[x]`, the loop stops.
 - [x] 140 — false-cognates-top-50
 - [x] 141 — idiomatic-expressions-with-tener
 - [x] 142 — idiomatic-expressions-with-hacer
-- [ ] 143 — idiomatic-expressions-with-dar
+- [x] 143 — idiomatic-expressions-with-dar
 - [ ] 144 — idiomatic-expressions-with-estar
 - [ ] 145 — register-formal-vs-informal-writing
 - [ ] 146 — register-academic-vs-conversational
