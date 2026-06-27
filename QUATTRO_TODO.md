@@ -25,7 +25,7 @@ When everything is `[x]`, the loop stops.
 - [x] 013 — estar-present-tense-conjugation
 - [x] 014 — ser-vs-estar-identity-vs-state
 - [x] 015 — definite-and-indefinite-articles
-- [ ] 016 — gender-of-nouns
+- [x] 016 — gender-of-nouns
 - [ ] 017 — plurals-of-nouns
 - [ ] 018 — adjective-agreement-gender-and-number
 - [ ] 019 — adjective-placement-before-or-after
