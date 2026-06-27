@@ -102,7 +102,7 @@ When everything is `[x]`, the loop stops.
 - [x] 087 — neuter-lo-and-lo-que
 - [x] 088 — informal-commands-affirmative
 - [x] 089 — informal-commands-negative
-- [ ] 090 — formal-commands-usted-ustedes
+- [x] 090 — formal-commands-usted-ustedes
 - [ ] 091 — nosotros-commands-let-us
 - [ ] 092 — placement-of-pronouns-with-commands
 - [ ] 093 — travel-and-transportation-vocabulary
