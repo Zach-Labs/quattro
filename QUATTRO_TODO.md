@@ -205,7 +205,7 @@ When everything is `[x]`, the loop stops.
 ### 4b — Cultural comparison practice (181–210)
 
 - [x] 181 — cultural-comparison-task-rubric-and-structure
-- [ ] 182 — cultural-comparison-mexico-day-of-the-dead
+- [x] 182 — cultural-comparison-mexico-day-of-the-dead
 - [ ] 183 — cultural-comparison-spain-flamenco-and-regional-identity
 - [ ] 184 — cultural-comparison-argentina-mate-and-social-rituals
 - [ ] 185 — cultural-comparison-cuba-music-and-political-art
