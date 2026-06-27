@@ -116,7 +116,7 @@ When everything is `[x]`, the loop stops.
 
 ## Tier 3 — Intermediate (A2 → B1) · Lessons 101–150
 
-- [ ] 101 — present-subjunctive-formation-regular
+- [x] 101 — present-subjunctive-formation-regular
 - [ ] 102 — present-subjunctive-irregular-verbs
 - [ ] 103 — subjunctive-weirdo-triggers-overview
 - [ ] 104 — subjunctive-after-querer-and-volition
