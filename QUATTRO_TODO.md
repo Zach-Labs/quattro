@@ -72,7 +72,7 @@ When everything is `[x]`, the loop stops.
 - [x] 057 — indirect-object-pronouns
 - [x] 058 — double-object-pronouns
 - [x] 059 — reflexive-verbs-formation
-- [ ] 060 — reflexive-verbs-daily-routine
+- [x] 060 — reflexive-verbs-daily-routine
 - [ ] 061 — reciprocal-reflexives-nos-vemos
 - [ ] 062 — present-progressive-estar-gerundio
 - [ ] 063 — preterite-regular-ar-verbs
