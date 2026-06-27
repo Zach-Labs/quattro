@@ -97,7 +97,7 @@ When everything is `[x]`, the loop stops.
 - [x] 082 — superlatives-el-mas-and-isimo
 - [x] 083 — irregular-comparatives-mejor-peor
 - [x] 084 — adverbs-with-mente
-- [ ] 085 — demonstrative-pronouns-with-accent
+- [x] 085 — demonstrative-pronouns-with-accent
 - [ ] 086 — possessive-pronouns-mio-tuyo
 - [ ] 087 — neuter-lo-and-lo-que
 - [ ] 088 — informal-commands-affirmative
