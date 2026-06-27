@@ -92,7 +92,7 @@ When everything is `[x]`, the loop stops.
 - [x] 077 — conditional-tense-formation
 - [x] 078 — conditional-uses-politeness-and-hypothetical
 - [x] 079 — por-vs-para-the-systematic-rule
-- [ ] 080 — por-vs-para-fixed-expressions
+- [x] 080 — por-vs-para-fixed-expressions
 - [ ] 081 — comparatives-mas-menos-tan-tanto
 - [ ] 082 — superlatives-el-mas-and-isimo
 - [ ] 083 — irregular-comparatives-mejor-peor
