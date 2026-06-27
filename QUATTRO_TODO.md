@@ -74,7 +74,7 @@ When everything is `[x]`, the loop stops.
 - [x] 059 — reflexive-verbs-formation
 - [x] 060 — reflexive-verbs-daily-routine
 - [x] 061 — reciprocal-reflexives-nos-vemos
-- [ ] 062 — present-progressive-estar-gerundio
+- [x] 062 — present-progressive-estar-gerundio
 - [ ] 063 — preterite-regular-ar-verbs
 - [ ] 064 — preterite-regular-er-ir-verbs
 - [ ] 065 — preterite-spelling-changes-c-g-z
