@@ -56,7 +56,7 @@ function useCountdown(target: Date) {
   return { days, hours, minutes, seconds }
 }
 
-const GATED_IDS = new Set(['dashboard', 'reading', 'listening', 'exam', 'lessons'])
+const GATED_IDS = new Set(['dashboard', 'reading', 'listening', 'exam', 'lessons', 'email', 'conversation'])
 
 interface HomeProps {
   onNavigate: (v: View) => void
